@@ -1,0 +1,26 @@
+# Sawah Presisi: pengaturan untuk shared hosting Apache.
+# Salin otomatis ke dist/ saat build. Berlaku untuk root domain maupun subfolder.
+
+# MIME type yang sering hilang di hosting
+AddType model/gltf-binary .glb
+AddType application/wasm .wasm
+AddType application/javascript .js
+AddType font/woff2 .woff2
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  # Aset ber-hash dari Vite aman di-cache lama
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  # Model dan decoder tidak ber-hash: cache sedang
+  ExpiresByType model/gltf-binary "access plus 1 month"
+  ExpiresByType application/wasm "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  # HTML jangan di-cache lama agar rilis baru langsung terlihat
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>

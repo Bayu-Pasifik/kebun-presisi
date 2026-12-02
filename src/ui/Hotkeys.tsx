@@ -41,14 +41,15 @@ export default function Hotkeys() {
       else if (k === '3') sim.setSpeed(4)
       else if (k === 'escape') {
         sim.select(null)
-        useUI.getState().help && useUI.getState().toggleHelp()
+        if (useUI.getState().help) useUI.getState().toggleHelp()
       } else if (k === 'b') useUI.getState().toggleDashboard()
       else if (k === 'm') useUI.getState().toggleMute()
       else if (k === '?' || (k === '/' && e.shiftKey)) useUI.getState().toggleHelp()
       else if (sim.selected !== null && !useEquip.getState().units.tractor.manual) {
         const id = sim.selected
-        if (k === 'n') canPlant(sim.plots[id]) && sim.act('plant', id)
-        else if (TASK_KEYS[k]) useEquip.getState().dispatch(TASK_KEYS[k], id)
+        if (k === 'n') {
+          if (canPlant(sim.plots[id])) sim.act('plant', id)
+        } else if (TASK_KEYS[k]) useEquip.getState().dispatch(TASK_KEYS[k], id)
       }
     }
     window.addEventListener('keydown', onKey)

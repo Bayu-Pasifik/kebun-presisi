@@ -1,3 +1,4 @@
+import './gltfSetup' // pertama: pasang path decoder Draco lokal sebelum modul lain preload GLB
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource/poppins/600.css'

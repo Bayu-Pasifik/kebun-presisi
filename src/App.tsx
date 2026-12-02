@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { useGLTF, useProgress } from '@react-three/drei'
+import { useProgress } from '@react-three/drei'
 import * as THREE from 'three'
 import GameScene from './scene/GameScene'
 import Post from './scene/Post'
@@ -20,8 +20,6 @@ const Dashboard = lazy(() => import('./ui/Dashboard'))
 import { FpsOverlay, FpsProbe } from './ui/FpsCounter'
 import { QUALITY_PRESETS } from './config/game'
 import { useGame } from './store/useGame'
-
-useGLTF.setDecoderPath('./draco/')
 
 export default function App() {
   const quality = useGame((s) => s.quality)
