@@ -1,0 +1,23 @@
+:root {
+  --text: #16301c;
+  --accent: #2e9e4f;
+  --warn: #f28c28;
+  --danger: #d64545;
+  --info: #2f8fbf;
+  --panel: rgba(255, 255, 255, 0.82);
+  --font-title: 'Poppins', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-body);
+  color: var(--text);
+  background: #8ec9f0;
+}
