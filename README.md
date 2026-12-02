@@ -6,6 +6,8 @@ dihitung dari hasil panen, efisiensi air dan pupuk, serta sisa modal.
 
 React + React Three Fiber + Zustand. Model 3D dibuat di Blender (skrip Python di `blender/scripts/`). Build statis, tanpa backend.
 
+![Lahan saat hujan](docs/screenshots/02-lahan.png)
+
 ## Menjalankan
 
 ```bash

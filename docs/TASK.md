@@ -145,13 +145,13 @@ FPS: mencapai batas 180 di GPU headless, jadi target 45 FPS iGPU belum terbukti;
 ## Fase 10 — Rilis
 
 - [x] `npm run build` bebas error
-- [x] Uji build lokal (`npm run preview`) memakai path relatif
-- [x] Unggah isi `dist/` ke shared hosting (subfolder atau domain)
-- [x] Cek MIME type `.glb` dan `.wasm` di hosting (tambahkan di `.htaccess` jika perlu)
-- [x] Uji di Chrome, Edge, Firefox
-- [x] Siapkan tangkapan layar dan video singkat untuk portofolio
+- [x] Uji build lokal memakai path relatif _(dilayani dari subfolder `/game/`: 0 request gagal, 0 request eksternal, decoder Draco lokal)_
+- [ ] Unggah isi `dist/` ke shared hosting (subfolder atau domain) _(menunggu akses hosting pemilik)_
+- [ ] Cek MIME type `.glb` dan `.wasm` di hosting _(`public/.htaccess` sudah disiapkan dan ikut ke `dist/`; verifikasi di hosting nyata menunggu)_
+- [ ] Uji di Chrome, Edge, Firefox _(baru Chromium; Edge sama mesinnya, Firefox belum diuji)_
+- [x] Siapkan tangkapan layar untuk portofolio — `docs/screenshots/` _(video singkat belum)_
 
-**Selesai jika:** game bisa dimainkan lewat URL publik.
+**Selesai jika:** game bisa dimainkan lewat URL publik. _(belum: build siap unggah, tetapi belum dipasang di hosting)_
 
 ---
 
