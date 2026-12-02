@@ -1,4 +1,4 @@
-import { OrbitControls, Environment } from '@react-three/drei'
+import { OrbitControls, Environment, Lightformer } from '@react-three/drei'
 import Sun from './Sun'
 import Terrain from './Terrain'
 import PlotGrid from './PlotGrid'
@@ -25,6 +25,10 @@ export default function GameScene() {
           <sphereGeometry args={[1, 32, 16]} />
           <meshBasicMaterial color="#8ec9f0" side={1} />
         </mesh>
+        {/* panel cahaya: langit terang di atas + pantulan hangat arah matahari */}
+        <Lightformer form="rect" intensity={2.2} color="#ffffff" position={[0, 40, 0]} rotation-x={Math.PI / 2} scale={[80, 80, 1]} />
+        <Lightformer form="rect" intensity={3} color="#fff1d6" position={[40, 30, 15]} scale={[30, 30, 1]} target={[0, 0, 0]} />
+        <Lightformer form="rect" intensity={0.8} color="#cfe8ff" position={[-40, 15, -20]} scale={[40, 20, 1]} target={[0, 0, 0]} />
       </Environment>
       <Sun />
       <Terrain />

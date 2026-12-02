@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
+import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import { EQUIP, GAME, QUALITY_PRESETS, SIM } from '../config/game'
 import { useGame } from '../store/useGame'
 import { atmosphere } from './Weather'
+import { WeatherStation } from './models/Props'
 
 function rand(seed: number) {
   const x = Math.sin(seed * 12.9898) * 43758.5453
@@ -51,77 +53,59 @@ function Mountains() {
   )
 }
 
-/** Pohon kelapa: batang miring + pelepah melengkung, semuanya instanced. */
+/** Pohon kelapa dari coconut.glb: 3 variasi, tiap bagian (batang, pelepah, buah) InstancedMesh. */
+const COCONUT = './models/coconut.glb'
+useGLTF.preload(COCONUT)
+const PARTS = ['trunk', 'fronds', 'nuts'] as const
+
 function CoconutTrees() {
+  const gltf = useGLTF(COCONUT)
   const quality = useGame((s) => s.quality)
   const count = QUALITY_PRESETS[quality].trees
-  const trunks = useRef<THREE.InstancedMesh>(null!)
-  const fronds = useRef<THREE.InstancedMesh>(null!)
-  const FR = 9
 
-  const trunkGeo = useMemo(() => {
-    const g = new THREE.CylinderGeometry(0.22, 0.38, 1, 8, 6, true)
-    g.translate(0, 0.5, 0)
-    return g
-  }, [])
-  const frondGeo = useMemo(() => {
-    const g = new THREE.PlaneGeometry(0.9, 5, 2, 6)
-    g.translate(0, 2.5, 0)
-    const p = g.attributes.position
-    for (let i = 0; i < p.count; i++) {
-      const y = p.getY(i)
-      const t = y / 5
-      p.setZ(i, -t * t * 2.6) // melengkung ke bawah
-      p.setX(i, p.getX(i) * (1 - t * 0.85)) // meruncing
-    }
-    g.rotateX(Math.PI / 2 - 0.5)
-    g.computeVertexNormals()
-    return g
-  }, [])
-
-  useEffect(() => {
+  const group = useMemo(() => {
+    const g = new THREE.Group()
+    const per = Math.ceil(count / 3)
     const m = new THREE.Matrix4()
     const q = new THREE.Quaternion()
     const e = new THREE.Euler()
     const p = new THREE.Vector3()
     const s = new THREE.Vector3()
-    const top = new THREE.Vector3()
-    for (let i = 0; i < count; i++) {
-      // sebar di cincin sekitar lahan, hindari jalan dan area depan
-      const a = rand(i) * Math.PI * 2
-      const r = FIELD_HALF + 14 + rand(i + 40) * 60
-      const x = Math.cos(a) * r
-      const z = Math.sin(a) * r
-      if (z > 20 && Math.abs(x) < 14) continue // jalan dan gubuk
-      const h = 11 + rand(i + 80) * 4
-      const lean = 0.12 + rand(i + 90) * 0.12
-      const yaw = rand(i + 100) * Math.PI * 2
-      p.set(x, 0, z)
-      q.setFromEuler(e.set(lean, yaw, 0, 'YXZ'))
-      s.set(1, h, 1)
-      trunks.current.setMatrixAt(i, m.compose(p, q, s))
-      top.set(0, h, 0).applyQuaternion(q).add(p)
-      for (let f = 0; f < FR; f++) {
-        const fy = (f / FR) * Math.PI * 2 + rand(i * 9 + f) * 0.4
-        q.setFromEuler(e.set(0, fy, 0))
-        s.set(1, 0.9 + rand(i * 7 + f) * 0.3, 1)
-        fronds.current.setMatrixAt(i * FR + f, m.compose(top, q, s))
+    for (let v = 1; v <= 3; v++) {
+      const meshes = PARTS.map((part) => {
+        const src = gltf.nodes[`coconut_v${v}_${part}`] as THREE.Mesh
+        const im = new THREE.InstancedMesh(src.geometry, src.material, per)
+        im.castShadow = true
+        im.receiveShadow = part === 'trunk'
+        im.frustumCulled = false
+        return im
+      })
+      let n = 0
+      for (let k = 0; k < per; k++) {
+        const i = (v - 1) * per + k
+        if (i >= count) break
+        // cincin di sekitar lahan, hindari jalan dan area gubuk
+        const a = rand(i) * Math.PI * 2
+        const r = FIELD_HALF + 14 + rand(i + 40) * 60
+        const x = Math.cos(a) * r
+        const z = Math.sin(a) * r
+        if (z > 20 && Math.abs(x) < 14) continue
+        q.setFromEuler(e.set(0, rand(i + 100) * Math.PI * 2, 0))
+        const sc = 0.9 + rand(i + 80) * 0.3
+        m.compose(p.set(x, 0, z), q, s.set(sc, sc, sc))
+        for (const im of meshes) im.setMatrixAt(n, m)
+        n++
+      }
+      for (const im of meshes) {
+        im.count = n
+        im.instanceMatrix.needsUpdate = true
+        g.add(im)
       }
     }
-    trunks.current.instanceMatrix.needsUpdate = true
-    fronds.current.instanceMatrix.needsUpdate = true
-  }, [count])
+    return g
+  }, [gltf, count])
 
-  return (
-    <>
-      <instancedMesh key={`t${count}`} ref={trunks} args={[trunkGeo, undefined, count]} castShadow>
-        <meshStandardMaterial color="#6b5036" roughness={1} />
-      </instancedMesh>
-      <instancedMesh key={`f${count}`} ref={fronds} args={[frondGeo, undefined, count * FR]} castShadow frustumCulled={false}>
-        <meshStandardMaterial color="#3f8f2e" roughness={0.8} side={THREE.DoubleSide} />
-      </instancedMesh>
-    </>
-  )
+  return <primitive object={group} />
 }
 
 /** Desa kecil di kejauhan + asap tipis. */
@@ -246,6 +230,7 @@ export default function Surroundings() {
       <Mountains />
       <CoconutTrees />
       <Village />
+      <WeatherStation position={[24, 0, 31]} />
       <Wildflowers />
       <RoadAndProps />
     </>

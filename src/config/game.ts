@@ -42,7 +42,7 @@ export const DAY = {
 
 export const SIM = {
   plotPitch: 8.5, // jarak antar pusat petak (8 m petak + 0.5 m pematang)
-  riceSpacing: 0.55,
+  riceSpacing: 0.65,
   initial: { moisture: 45, nutrient: 60, ph: 6.4, health: 100, pest: 0 },
   evapPerTick: 0.06,
   nutrientUsePerTick: 0.03,
@@ -72,9 +72,9 @@ export const SIM = {
 } as const
 
 export const QUALITY_PRESETS = {
-  low: { shadowMap: 1024, dpr: 1, shadows: true, post: 'none', msaa: 2, birds: 8, flowers: 150, trees: 14, dragonflies: 0, rainScale: 0.5 },
-  medium: { shadowMap: 2048, dpr: 1.5, shadows: true, post: 'medium', msaa: 4, birds: 18, flowers: 400, trees: 28, dragonflies: 10, rainScale: 0.8 },
-  high: { shadowMap: 4096, dpr: 2, shadows: true, post: 'high', msaa: 4, birds: 30, flowers: 800, trees: 44, dragonflies: 24, rainScale: 1 },
+  low: { shadowMap: 1024, dpr: 1, shadows: true, post: 'none', lodRadius: 12, msaa: 2, birds: 8, flowers: 150, trees: 14, dragonflies: 0, rainScale: 0.5 },
+  medium: { shadowMap: 2048, dpr: 1.5, shadows: true, post: 'medium', lodRadius: 20, msaa: 4, birds: 18, flowers: 400, trees: 28, dragonflies: 10, rainScale: 0.8 },
+  high: { shadowMap: 4096, dpr: 2, shadows: true, post: 'high', lodRadius: 28, msaa: 4, birds: 30, flowers: 800, trees: 44, dragonflies: 24, rainScale: 1 },
 } as const
 
 export const EQUIP = {

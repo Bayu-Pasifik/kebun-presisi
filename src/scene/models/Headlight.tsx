@@ -6,27 +6,21 @@ import { atmosphere } from '../Weather'
 interface Props {
   position: [number, number, number]
   color?: string
-  /** Hanya satu lampu per alat yang benar-benar menyinari (hemat biaya shader). */
-  casts?: boolean
   power?: number
 }
 
-/** Lampu alat: bohlam emisif yang menyala saat malam, opsional dengan cahaya titik. */
-export default function Headlight({ position, color = '#fff3c4', casts = false, power = 60 }: Props) {
-  const light = useRef<THREE.PointLight>(null)
-  const bulb = useRef<THREE.MeshStandardMaterial>(null!)
+/** Cahaya titik lampu alat; menyala saat malam. Bohlam emisif sudah ada di model GLB. */
+export default function Headlight({ position, color = '#fff3c4', power = 60 }: Props) {
+  const light = useRef<THREE.PointLight>(null!)
   useFrame(() => {
-    const n = atmosphere.night
-    bulb.current.emissiveIntensity = 0.15 + n * 5
-    if (light.current) light.current.intensity = n * power
+    light.current.intensity = atmosphere.night * power
   })
-  return (
-    <group position={position}>
-      {casts && <pointLight ref={light} color={color} distance={16} decay={2} intensity={0} />}
-      <mesh>
-        <sphereGeometry args={[0.13, 8, 8]} />
-        <meshStandardMaterial ref={bulb} color={color} emissive={color} emissiveIntensity={0.15} />
-      </mesh>
-    </group>
-  )
+  return <pointLight ref={light} position={position} color={color} distance={16} decay={2} intensity={0} />
+}
+
+/** Atur kuat emisi material bernama (lampu) mengikuti siang/malam. */
+export function nightEmissive(material: THREE.Material | undefined, day = 0.4, night = 4) {
+  if (!material) return
+  const m = material as THREE.MeshStandardMaterial
+  m.emissiveIntensity = day + atmosphere.night * (night - day)
 }

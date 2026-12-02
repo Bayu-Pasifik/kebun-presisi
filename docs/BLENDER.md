@@ -233,3 +233,34 @@ Nama clip harus tepat seperti di atas agar mudah dipanggil lewat `useAnimations`
 3. Taruh hasilnya di `public/models/`.
 4. Jalankan `npx gltfjsx public/models/<nama>.glb --transform` untuk membuat komponen R3F.
 5. Cek hasil di scene, lalu centang task terkait di `TASK.md`.
+
+## 10. Status aset dan skrip generator
+
+Semua aset dibuat dengan skrip Python di `blender/scripts/` (dijalankan lewat Blender MCP), jadi bisa dibuat ulang:
+
+```python
+exec(open(r"D:/Coding/Web/kebun-presisi/blender/scripts/common.py").read())
+exec(open(r"D:/Coding/Web/kebun-presisi/blender/scripts/rice.py").read())      # rice.glb
+exec(open(r"D:/Coding/Web/kebun-presisi/blender/scripts/vehicles.py").read())  # tractor, combine, drone
+exec(open(r"D:/Coding/Web/kebun-presisi/blender/scripts/props.py").read())     # pump, sensor, weather, hut, coconut
+```
+
+Ekspor masuk ke `exports/`; `npm run assets:compress` mengompres (hanya Draco) ke `public/models/`.
+File sumber: `blender/aset_sawah_presisi.blend`.
+
+| Aset | Segitiga nyata | Anggaran | Catatan |
+|---|---|---|---|
+| Rumpun padi s5 LOD0 / LOD1 | 2.420 / 54 | 3–5k | 3 variasi × 5 tahap × 2 LOD; warna di-bake ke vertex color |
+| Traktor | 8,5k | 250k | roda, knalpot, kaca, lampu sebagai objek terpisah |
+| Combine | 13,9k | 400k | reel (poros), auger (pivot), track kiri/kanan |
+| Drone | 2,1k | 80k | 4 baling-baling berputar di sumbu motor |
+| Pompa air | 5,5k | 50k | selang masuk/keluar melingkar |
+| Sensor tanah / stasiun cuaca | 0,7k / 1,1k | 20k / 40k | cangkir anemometer = objek terpisah |
+| Gubuk tani | 7k | 150k | atap seng bergelombang, karung terpisah |
+| Pohon kelapa (per variasi) | ±2,4k | 60k | batang, pelepah (daun kartu), buah terpisah |
+
+Catatan jujur: bentuk dibuat prosedural lewat skrip, jadi detailnya sederhana dibanding model hasil pahat manual dan jauh di bawah
+anggaran segitiga. Menaikkan detail cukup dengan menambah segmen/part di skrip, lalu ekspor ulang.
+Belum dibuat di Blender: terrain berteras (masih kode), gunung latar (kode), tekstur 2K/4K (material memakai warna dan vertex color).
+
+Konvensi arah: depan kendaraan = **-Y** di Blender (menjadi +Z di three.js).

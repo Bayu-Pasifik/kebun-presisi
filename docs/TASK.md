@@ -34,16 +34,16 @@ Dokumen terkait: `PRD.md` (kebutuhan), `STYLE.md` (visual), `BLENDER.md` (aset).
 
 Ikuti `BLENDER.md` untuk tiap aset. Cek tiap aset sebelum lanjut.
 
-- [ ] Terrain sawah berteras + saluran irigasi
-- [ ] Rumpun padi (3 variasi × 5 tahap pertumbuhan)
-- [ ] Traktor
-- [ ] Drone penyemprot
-- [ ] Pompa air
-- [ ] Sensor tanah + stasiun cuaca
-- [ ] Combine harvester
-- [ ] Gubuk tani, pohon kelapa, gunung latar
-- [ ] Ekspor `.glb`, kompres (Draco/meshopt), dan taruh di `public/models/`
-- [ ] Buat komponen R3F per model (gunakan `gltfjsx`)
+- [ ] Terrain sawah berteras + saluran irigasi _(belum: terrain, pematang, dan kanal masih dibuat lewat kode di `PlotGrid.tsx`/`Canal.tsx`)_
+- [x] Rumpun padi (3 variasi × 5 tahap pertumbuhan, 2 LOD) — `blender/scripts/rice.py`
+- [x] Traktor — `blender/scripts/vehicles.py`
+- [x] Drone penyemprot — `vehicles.py`
+- [x] Pompa air — `blender/scripts/props.py`
+- [x] Sensor tanah + stasiun cuaca — `props.py`
+- [x] Combine harvester — `vehicles.py`
+- [x] Gubuk tani, pohon kelapa (3 variasi) — `props.py`; gunung latar masih prosedural di `Surroundings.tsx`
+- [x] Ekspor `.glb`, kompres (Draco), dan taruh di `public/models/` — `npm run assets:compress`
+- [x] Buat komponen R3F per model (ditulis tangan di `src/scene/models/`, bagian bergerak dicari lewat nama node)
 
 **Selesai jika:** semua model tampil di scene dengan skala benar dan tanpa material hilang.
 
