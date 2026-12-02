@@ -1,6 +1,7 @@
 import { useGame } from '../store/useGame'
 import type { QualityLevel } from '../config/game'
 import { loadHighScore } from '../store/season'
+import { tutorialDone, useUI } from '../store/useUI'
 
 const LABEL: Record<QualityLevel, string> = { low: 'Rendah', medium: 'Sedang', high: 'Tinggi' }
 
@@ -24,7 +25,13 @@ export default function Intro() {
           </button>
         ))}
       </div>
-      <button className="btn-primary" onClick={start}>
+      <button
+        className="btn-primary"
+        onClick={() => {
+          start()
+          if (!tutorialDone()) useUI.getState().startTutorial()
+        }}
+      >
         Mulai
       </button>
     </div>

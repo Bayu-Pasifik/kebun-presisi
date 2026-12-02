@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { useGLTF, useProgress } from '@react-three/drei'
 import * as THREE from 'three'
@@ -10,6 +10,12 @@ import PlotPanel from './ui/PlotPanel'
 import EquipPanel from './ui/EquipPanel'
 import Toasts from './ui/Toasts'
 import SeasonEnd from './ui/SeasonEnd'
+import Tutorial from './ui/Tutorial'
+import PlotTooltip from './ui/Tooltip'
+import Hotkeys, { HelpOverlay } from './ui/Hotkeys'
+
+// recharts berat: dimuat saat Dashboard pertama dibuka
+const Dashboard = lazy(() => import('./ui/Dashboard'))
 import { FpsOverlay, FpsProbe } from './ui/FpsCounter'
 import { QUALITY_PRESETS } from './config/game'
 import { useGame } from './store/useGame'
@@ -49,10 +55,19 @@ export default function App() {
       {started && (
         <>
           <Hud />
-          <PlotPanel />
+          <div className="right-col">
+            <PlotPanel />
+            <Suspense fallback={null}>
+              <Dashboard />
+            </Suspense>
+          </div>
           <EquipPanel />
           <Toasts />
           <SeasonEnd />
+          <Tutorial />
+          <PlotTooltip />
+          <Hotkeys />
+          <HelpOverlay />
         </>
       )}
     </>

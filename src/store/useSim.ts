@@ -13,6 +13,16 @@ import { useToast } from './useToast'
 const COUNT = GAME.grid.size * GAME.grid.size
 const freshPlots = () => Array.from({ length: COUNT }, (_, i) => P.createPlot(i))
 
+export interface Sample {
+  t: number // tick
+  moisture: number // rata-rata semua petak
+  nutrient: number
+  health: number // rata-rata petak bertanaman
+  rain: number
+}
+
+const SAMPLE_EVERY = 5
+
 export interface SeasonResult {
   season: number
   kg: number
@@ -37,6 +47,7 @@ interface SimState {
   phase: 'play' | 'ended'
   result: SeasonResult | null
   ledger: Ledger
+  history: Sample[]
   upgrades: Upgrades
   weather: WeatherKind
   weatherLeft: number
@@ -93,6 +104,7 @@ export const useSim = create<SimState>((set, get) => ({
   phase: 'play',
   result: null,
   ledger: createLedger(),
+  history: [],
   upgrades: createUpgrades(),
   ...createWorld(),
   selected: null,
@@ -106,7 +118,23 @@ export const useSim = create<SimState>((set, get) => ({
       stepped,
     )
     for (const l of r.log) useToast.getState().push(l.msg, l.kind)
-    set({ tick: s.tick + 1, plots: r.plots, ...r.world })
+    const tick = s.tick + 1
+    let history = s.history
+    if (tick % SAMPLE_EVERY === 0) {
+      const n = r.plots.length
+      const growing = r.plots.filter((p) => P.isGrowing(p.stage))
+      history = [
+        ...history,
+        {
+          t: tick,
+          moisture: r.plots.reduce((a, p) => a + p.moisture, 0) / n,
+          nutrient: r.plots.reduce((a, p) => a + p.nutrient, 0) / n,
+          health: growing.length ? growing.reduce((a, p) => a + p.health, 0) / growing.length : 100,
+          rain: env.rain,
+        },
+      ]
+    }
+    set({ tick, plots: r.plots, history, ...r.world })
   },
 
   spend: (cost, cat) => {
@@ -158,6 +186,7 @@ export const useSim = create<SimState>((set, get) => ({
       selected: null,
       price: rollPrice(),
       ledger: createLedger(),
+      history: [],
       ...createWorld(),
     })),
 

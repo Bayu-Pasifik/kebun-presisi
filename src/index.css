@@ -50,7 +50,9 @@ html, body, #root {
 .hud__speed { display: flex; gap: 4px; }
 .hud__speed button { font: 500 13px var(--font-mono); border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer; background: rgba(46,158,79,.12); color: var(--text); }
 .hud__speed button.active { background: var(--accent); color: #fff; }
-.plot-panel { position: fixed; right: 16px; top: 80px; width: 280px; padding: 16px; z-index: 5; }
+.right-col { position: fixed; right: 16px; top: 80px; bottom: 16px; width: 320px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto; z-index: 5; pointer-events: none; scrollbar-width: thin; }
+.right-col > * { pointer-events: auto; flex: none; }
+.plot-panel { padding: 16px; }
 .plot-panel header { display: flex; justify-content: space-between; align-items: center; }
 .plot-panel h2 { font: 600 20px var(--font-title); margin: 0; }
 .plot-panel .close { border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--text); }
@@ -100,3 +102,26 @@ html, body, #root {
 .shop__item .btn-primary:disabled { background: #9db7a3; cursor: not-allowed; transform: none; }
 .btn-next { margin-top: 18px; width: 100%; }
 @media (max-width: 700px) { .modal__cols { grid-template-columns: 1fr; } }
+
+kbd { font: 500 11px var(--font-mono); padding: 1px 5px; border-radius: 5px; background: rgba(22,48,28,.12); color: inherit; }
+.btn-primary kbd { background: rgba(255,255,255,.25); }
+.dash { padding: 14px 16px; }
+.dash header { display: flex; justify-content: space-between; align-items: center; }
+.dash h2 { font: 600 18px var(--font-title); margin: 0; }
+.dash h4 { font: 600 13px var(--font-body); margin: 12px 0 4px; }
+.dash .close { border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--text); }
+.dash__chart { height: 170px; } .dash__chart--small { height: 100px; }
+.forecast { list-style: none; display: flex; gap: 8px; padding: 0; margin: 0; }
+.forecast li { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border-radius: 10px; background: rgba(47,143,191,.12); font-size: 13px; }
+.forecast__now { background: rgba(46,158,79,.16) !important; }
+.forecast small { font-size: 10px; opacity: .7; text-transform: uppercase; letter-spacing: .05em; }
+.tutorial { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); width: min(460px, calc(100% - 32px)); padding: 14px 18px; z-index: 12; }
+.tutorial p { margin: 6px 0 10px; font-size: 14px; line-height: 1.45; }
+.tutorial__btns { display: flex; justify-content: space-between; align-items: center; }
+.tutorial__skip { border: 0; background: none; cursor: pointer; font: 500 13px var(--font-body); color: var(--text); text-decoration: underline; }
+.tutorial .btn-primary { padding: 7px 22px; font-size: 14px; }
+.tip { position: fixed; left: 0; top: 0; z-index: 25; padding: 8px 10px; font-size: 12px; pointer-events: none; animation: none; display: flex; flex-direction: column; gap: 3px; }
+.tip__rows { display: flex; gap: 10px; }
+.help { max-width: 420px; }
+.help .rows dt { text-align: left; } .help .rows dd { text-align: left; }
+.help .rows { grid-template-columns: 90px 1fr; }

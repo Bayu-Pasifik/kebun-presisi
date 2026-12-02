@@ -33,6 +33,7 @@ export default function PlotPanel() {
   if (selected === null || !plot) return null
 
   const hasSensor = sensors.includes(selected)
+  const KEY: Record<TaskType, string> = { till: 'O', irrigate: 'I', fertilize: 'P', spray: 'E', harvest: 'H' }
   const task = (type: TaskType, label: string, enabled: boolean) => {
     const queued = isQueued(type, selected)
     return (
@@ -41,9 +42,9 @@ export default function PlotPanel() {
         className="btn-primary"
         disabled={!enabled || queued}
         onClick={() => dispatch(type, selected)}
-        title={`${UNIT_NAME[TASK_FOR[type]]}`}
+        title={`${UNIT_NAME[TASK_FOR[type]]} (${KEY[type]})`}
       >
-        {queued ? 'Antre…' : label}
+        {queued ? 'Antre…' : label} <kbd>{KEY[type]}</kbd>
         <small>{UNIT_NAME[TASK_FOR[type]]}</small>
       </button>
     )
@@ -95,7 +96,7 @@ export default function PlotPanel() {
           disabled={!canPlant(plot) || actionCost('plant') > cash}
           onClick={() => act('plant', selected)}
         >
-          Tanam
+          Tanam <kbd>N</kbd>
           <small className="mono">{rupiah(actionCost('plant'))}</small>
         </button>
         {task('irrigate', 'Airi', true)}

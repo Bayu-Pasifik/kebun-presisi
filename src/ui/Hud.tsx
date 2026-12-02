@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { CATEGORY_LABEL, totalSpend, type Category } from '../sim/economy'
 import { DAY, GAME } from '../config/game'
 import { useGame } from '../store/useGame'
 import { useSim } from '../store/useSim'
+import { useUI } from '../store/useUI'
 
 export const rupiah = (n: number) =>
   'Rp ' + Math.round(n).toLocaleString('id-ID')
@@ -17,23 +18,10 @@ const WEATHER_LABEL = {
 export default function Hud() {
   const { cash, tick, weather, forecast, speed, paused, setSpeed, togglePause, price, ledger, season } = useSim()
   const [open, setOpen] = useState(false)
+  const { dashboard, toggleDashboard, toggleHelp } = useUI()
   const hour = useGame((s) => s.hour)
   const days = Math.round(GAME.season.realSeconds / DAY.realSecondsPerDay)
   const day = Math.min(days, Math.floor(tick / DAY.realSecondsPerDay) + 1)
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const s = useSim.getState()
-      if (e.code === 'Space') {
-        e.preventDefault()
-        s.togglePause()
-      } else if (e.key === '1') s.setSpeed(1)
-      else if (e.key === '2') s.setSpeed(2)
-      else if (e.key === '3') s.setSpeed(4)
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
 
   const hh = String(Math.floor(hour)).padStart(2, '0')
   const mm = String(Math.floor((hour % 1) * 60)).padStart(2, '0')
@@ -80,6 +68,14 @@ export default function Hud() {
       <div className="hud__item">
         <span className="hud__label">Prakiraan</span>
         <span>{forecast.map((f) => WEATHER_LABEL[f]).join(' → ')}</span>
+      </div>
+      <div className="hud__speed" role="group" aria-label="Menu">
+        <button className={dashboard ? 'active' : ''} onClick={toggleDashboard} title="Dashboard (B)">
+          Grafik
+        </button>
+        <button onClick={toggleHelp} title="Pintasan keyboard (?)" aria-label="Bantuan">
+          ?
+        </button>
       </div>
       <div className="hud__speed" role="group" aria-label="Kecepatan waktu">
         <button onClick={togglePause} aria-pressed={paused} title="Jeda (Spasi)">

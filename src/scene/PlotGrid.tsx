@@ -3,6 +3,7 @@ import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import * as THREE from 'three'
 import { GAME, SIM } from '../config/game'
 import { plotCenter, useSim } from '../store/useSim'
+import { useUI } from '../store/useUI'
 
 const WET = new THREE.Color('#4a3426')
 const DRY = new THREE.Color('#8b6b4a')
@@ -45,10 +46,12 @@ function PlotTile({ id }: { id: number }) {
         onPointerOver={(e) => {
           e.stopPropagation()
           setHover(true)
+          useUI.getState().setHover(id)
           document.body.style.cursor = 'pointer'
         }}
         onPointerOut={() => {
           setHover(false)
+          if (useUI.getState().hover === id) useUI.getState().setHover(null)
           document.body.style.cursor = ''
         }}
       >

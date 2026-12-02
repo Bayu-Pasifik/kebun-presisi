@@ -103,12 +103,12 @@ Ikuti `BLENDER.md` untuk tiap aset. Cek tiap aset sebelum lanjut.
 
 ## Fase 7 — UI dan tutorial
 
-- [ ] Dashboard dengan grafik (recharts): kelembapan, nutrisi, cuaca
-- [ ] Panel petak lengkap dengan tombol aksi
-- [ ] Tutorial 5 langkah (bisa dilewati)
-- [ ] Tooltip hover petak
-- [ ] Tombol pintasan keyboard untuk aksi utama
-- [ ] Terapkan gaya UI dari `STYLE.md` (panel kaca, warna, font)
+- [x] Dashboard dengan grafik (recharts): kelembapan, nutrisi, cuaca
+- [x] Panel petak lengkap dengan tombol aksi
+- [x] Tutorial 5 langkah (bisa dilewati)
+- [x] Tooltip hover petak
+- [x] Tombol pintasan keyboard untuk aksi utama
+- [x] Terapkan gaya UI dari `STYLE.md` (panel kaca, warna, font)
 
 **Selesai jika:** pemain baru bisa memahami cara main tanpa penjelasan luar.
 
