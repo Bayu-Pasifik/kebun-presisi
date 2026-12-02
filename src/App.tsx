@@ -28,12 +28,17 @@ export default function App() {
   const started = useGame((s) => s.started)
   const { active } = useProgress()
   const [minTime, setMinTime] = useState(false)
+  const [booted, setBooted] = useState(false)
   useEffect(() => {
     const t = setTimeout(() => setMinTime(true), 800)
     return () => clearTimeout(t)
   }, [])
   // useProgress bernilai 0 saat tidak ada aset: pakai active + waktu minimum
-  const loading = active || !minTime
+  useEffect(() => {
+    if (!active && minTime) setBooted(true)
+  }, [active, minTime])
+  // Loader hanya untuk muat awal; aset non-kritis dimuat diam-diam sesudahnya
+  const loading = !booted
   const preset = QUALITY_PRESETS[quality]
 
   return (

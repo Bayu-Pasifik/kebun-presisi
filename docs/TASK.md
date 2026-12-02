@@ -122,14 +122,25 @@ Ikuti `BLENDER.md` untuk tiap aset. Cek tiap aset sebelum lanjut.
 
 ## Fase 9 — Optimasi
 
-- [ ] Ukur: jumlah segitiga, draw call, dan FPS pada 3 level kualitas
-- [ ] Kompres model (Draco/meshopt) dan tekstur (resize atau KTX2)
-- [ ] LOD untuk gunung, pohon, dan bangunan jauh
-- [ ] Frustum culling dan lazy-load aset non-kritis
-- [ ] Adaptive quality: turunkan kualitas otomatis jika FPS < 40 selama 3 detik
-- [ ] Uji di laptop iGPU dan di HP (opsional)
+- [x] Ukur: jumlah segitiga, draw call, dan FPS pada 3 level kualitas _(mode debug `?debug` atau F3; hasil di bawah)_
+- [x] Kompres model (Draco) dan tekstur _(model total 0,6 MB; tidak ada tekstur gambar, warna lewat material dan vertex color)_
+- [x] LOD: padi 2 tingkat per petak berdasarkan jarak kamera; pohon, gunung, dan desa cukup ringan sehingga tanpa LOD
+- [x] Frustum culling (padi) dan lazy-load aset non-kritis (kelapa, desa, burung, dashboard)
+- [x] Adaptive quality: turunkan kualitas otomatis jika FPS < 40 selama 3 detik _(diuji dengan beban CPU buatan: Tinggi → Sedang → Rendah)_
+- [ ] Uji di laptop iGPU dan di HP (opsional) _(belum: hanya diuji di GPU headless yang tertahan 180 FPS, jadi angka iGPU nyata perlu diukur pemilik)_
 
-**Selesai jika:** target FPS dan ukuran di `PRD.md` bagian 8 tercapai.
+**Hasil ukur** (kamera default, 9 petak tertanam, siang cerah, GPU headless Chrome):
+
+| Kualitas | Draw call | Segitiga | Catatan |
+|---|---|---|---|
+| Rendah | ±155 | ±730k | tanpa composer, bayangan 1024, hujan 50% |
+| Sedang | ±190 | ±770k | MSAA 4, N8AO setengah resolusi, bloom, vignette |
+| Tinggi | ±190 | ±800k | + SMAA, N8AO penuh, bayangan 4096 |
+
+Ukuran: JS awal ±563 KB gzip, dashboard (recharts) 123 KB gzip dimuat saat dibuka, semua model 0,6 MB, total `dist` 4,1 MB.
+FPS: mencapai batas 180 di GPU headless, jadi target 45 FPS iGPU belum terbukti; adaptive quality menjadi pengaman.
+
+**Selesai jika:** target FPS dan ukuran di `PRD.md` bagian 8 tercapai. _(ukuran tercapai; FPS iGPU menunggu uji perangkat nyata)_
 
 ## Fase 10 — Rilis
 

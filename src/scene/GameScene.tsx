@@ -1,3 +1,4 @@
+import { Suspense, useEffect, useState } from 'react'
 import { OrbitControls, Environment, Lightformer } from '@react-three/drei'
 import Sun from './Sun'
 import Terrain from './Terrain'
@@ -13,6 +14,23 @@ import { Birds, Dragonflies } from './Wildlife'
 import { WaterRig } from './Water'
 import { HutLantern, Stars } from './NightFX'
 import AudioRig from './AudioRig'
+
+/** Aset non-kritis (kelapa, desa, burung, stasiun cuaca) dimuat setelah layar intro tampil. */
+function Deferred() {
+  const [ready, setReady] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), 1500)
+    return () => clearTimeout(t)
+  }, [])
+  if (!ready) return null
+  return (
+    <Suspense fallback={null}>
+      <Surroundings />
+      <Birds />
+      <Dragonflies />
+    </Suspense>
+  )
+}
 
 export default function GameScene() {
   return (
@@ -39,9 +57,7 @@ export default function GameScene() {
       <SprayFX />
       <WeatherRig />
       <WaterRig />
-      <Surroundings />
-      <Birds />
-      <Dragonflies />
+      <Deferred />
       <Stars />
       <HutLantern />
       <AudioRig />

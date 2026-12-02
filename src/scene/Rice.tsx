@@ -94,7 +94,8 @@ export default function Rice() {
           const im = new THREE.InstancedMesh(src.geometry, material, TOTAL)
           im.name = `${v}-${s}-${l}`
           im.count = 0
-          im.frustumCulled = false
+          im.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.5, 0), 40) // seluruh lahan
+          im.frustumCulled = true
           im.castShadow = true
           im.receiveShadow = true
           im.instanceMatrix.setUsage(THREE.DynamicDrawUsage)

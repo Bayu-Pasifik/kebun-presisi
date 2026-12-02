@@ -122,6 +122,7 @@ function Village() {
   )
   const smoke = useRef<THREE.InstancedMesh>(null!)
   const m = useMemo(() => new THREE.Matrix4(), [])
+  const tmp = useMemo(() => ({ p: new THREE.Vector3(), q: new THREE.Quaternion(), s: new THREE.Vector3() }), [])
   const SM = 14
   useFrame(({ clock }) => {
     const t = clock.elapsedTime
@@ -130,9 +131,9 @@ function Village() {
       const hx = houses[i % 3]
       const sz = 1.5 + life * 5
       m.compose(
-        new THREE.Vector3(hx.x + life * 6 + Math.sin(t + i) * 0.6, 8 + life * 38, hx.z),
-        new THREE.Quaternion(),
-        new THREE.Vector3(sz, sz, sz),
+        tmp.p.set(hx.x + life * 6 + Math.sin(t + i) * 0.6, 8 + life * 38, hx.z),
+        tmp.q,
+        tmp.s.set(sz, sz, sz),
       )
       smoke.current.setMatrixAt(i, m)
     }
