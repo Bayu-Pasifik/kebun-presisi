@@ -33,3 +33,15 @@ export const GAME = {
 } as const
 
 export type QualityLevel = 'low' | 'medium' | 'high'
+
+export const DAY = {
+  // detik nyata untuk satu hari penuh (24 jam game)
+  realSecondsPerDay: 120,
+  startHour: 9.5,
+} as const
+
+export const QUALITY_PRESETS = {
+  low: { shadowMap: 1024, dpr: 1, shadows: true },
+  medium: { shadowMap: 2048, dpr: 1.5, shadows: true },
+  high: { shadowMap: 4096, dpr: 2, shadows: true },
+} as const

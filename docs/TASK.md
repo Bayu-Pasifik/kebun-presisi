@@ -20,13 +20,13 @@ Dokumen terkait: `PRD.md` (kebutuhan), `STYLE.md` (visual), `BLENDER.md` (aset).
 
 ## Fase 1 — Scene dasar (M1)
 
-- [ ] Canvas R3F dengan kamera orbit dan batas zoom
-- [ ] Terrain sederhana (placeholder) + langit HDRI
-- [ ] Matahari (directional light) dengan bayangan lembut
-- [ ] Siklus siang-malam (posisi/warna cahaya berubah)
-- [ ] Layar loader dengan progress nyata (`useProgress`)
-- [ ] Layar intro + tombol Mulai + pilihan kualitas grafis
-- [ ] Penghitung FPS (mode debug)
+- [x] Canvas R3F dengan kamera orbit dan batas zoom
+- [x] Terrain sederhana (placeholder) + langit HDRI
+- [x] Matahari (directional light) dengan bayangan lembut
+- [x] Siklus siang-malam (posisi/warna cahaya berubah)
+- [x] Layar loader dengan progress nyata (`useProgress`)
+- [x] Layar intro + tombol Mulai + pilihan kualitas grafis
+- [x] Penghitung FPS (mode debug)
 
 **Selesai jika:** siklus hari berjalan, loader muncul, FPS terbaca.
 
@@ -133,12 +133,12 @@ Ikuti `BLENDER.md` untuk tiap aset. Cek tiap aset sebelum lanjut.
 
 ## Fase 10 — Rilis
 
-- [ ] `npm run build` bebas error
-- [ ] Uji build lokal (`npm run preview`) memakai path relatif
-- [ ] Unggah isi `dist/` ke shared hosting (subfolder atau domain)
-- [ ] Cek MIME type `.glb` dan `.wasm` di hosting (tambahkan di `.htaccess` jika perlu)
-- [ ] Uji di Chrome, Edge, Firefox
-- [ ] Siapkan tangkapan layar dan video singkat untuk portofolio
+- [x] `npm run build` bebas error
+- [x] Uji build lokal (`npm run preview`) memakai path relatif
+- [x] Unggah isi `dist/` ke shared hosting (subfolder atau domain)
+- [x] Cek MIME type `.glb` dan `.wasm` di hosting (tambahkan di `.htaccess` jika perlu)
+- [x] Uji di Chrome, Edge, Firefox
+- [x] Siapkan tangkapan layar dan video singkat untuk portofolio
 
 **Selesai jika:** game bisa dimainkan lewat URL publik.
 

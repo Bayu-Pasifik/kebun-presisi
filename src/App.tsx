@@ -1,12 +1,46 @@
+import { Suspense, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useGLTF, useProgress } from '@react-three/drei'
+import * as THREE from 'three'
+import GameScene from './scene/GameScene'
+import Loader from './ui/Loader'
+import Intro from './ui/Intro'
+import { FpsOverlay, FpsProbe } from './ui/FpsCounter'
+import { QUALITY_PRESETS } from './config/game'
+import { useGame } from './store/useGame'
 
 useGLTF.setDecoderPath('./draco/')
 
 export default function App() {
+  const quality = useGame((s) => s.quality)
+  const started = useGame((s) => s.started)
+  const { active } = useProgress()
+  const [minTime, setMinTime] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => setMinTime(true), 800)
+    return () => clearTimeout(t)
+  }, [])
+  // useProgress bernilai 0 saat tidak ada aset: pakai active + waktu minimum
+  const loading = active || !minTime
+  const preset = QUALITY_PRESETS[quality]
+
   return (
-    <Canvas shadows camera={{ position: [30, 25, 30], fov: 45 }}>
-      <color attach="background" args={['#8ec9f0']} />
-    </Canvas>
+    <>
+      <Canvas
+        key={quality}
+        shadows={preset.shadows ? { type: THREE.PCFShadowMap } : false}
+        dpr={preset.dpr}
+        camera={{ position: [40, 30, 40], fov: 45, near: 0.1, far: 800 }}
+        gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping }}
+      >
+        <Suspense fallback={null}>
+          <GameScene />
+        </Suspense>
+        <FpsProbe />
+      </Canvas>
+      <FpsOverlay />
+      <Loader visible={loading} />
+      {!loading && !started && <Intro />}
+    </>
   )
 }
