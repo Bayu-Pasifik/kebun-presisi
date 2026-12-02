@@ -9,6 +9,19 @@ export type Stage =
 
 export type WeatherKind = 'cerah' | 'mendung' | 'hujan' | 'kemarau'
 
+export type EventKind = 'hujan_deras' | 'kekeringan' | 'pompa_rusak'
+
+export interface ActiveEvent {
+  kind: EventKind
+  left: number // tick tersisa
+}
+
+/** Kondisi lingkungan per tick: dihitung dari cuaca + event aktif. */
+export interface Env {
+  evap: number
+  rain: number
+}
+
 export interface Plot {
   id: number
   moisture: number // 0-100

@@ -1,6 +1,7 @@
 import { EQUIP } from '../config/game'
 import { UNIT_NAME, type Phase, type UnitKind } from '../sim/equipment'
 import { useEquip } from '../store/useEquip'
+import { useSim } from '../store/useSim'
 
 const PHASE_LABEL: Record<Phase, string> = {
   idle: 'Siaga',
@@ -27,7 +28,7 @@ export default function EquipPanel() {
       {KINDS.map((k) => {
         const u = units[k]
         const color = u.resource < 25 ? 'var(--danger)' : u.resource < 50 ? 'var(--warn)' : 'var(--accent)'
-        const phase = u.manual ? 'Manual (WASD)' : PHASE_LABEL[u.phase]
+        const phase = u.broken ? 'RUSAK' : u.manual ? 'Manual (WASD)' : PHASE_LABEL[u.phase]
         const cap = EQUIP.units[k].capacityKg
         return (
           <div key={k} className="equip__card">
@@ -56,6 +57,11 @@ export default function EquipPanel() {
                   onClick={() => setFollow(follow === k ? null : k)}
                 >
                   Ikuti
+                </button>
+              )}
+              {u.broken && (
+                <button className="active" onClick={() => useSim.getState().repairPump()}>
+                  Perbaiki
                 </button>
               )}
               {k === 'tractor' && (

@@ -23,6 +23,7 @@ export interface Unit {
   current: Task | null
   manual: boolean
   travelled: number // jarak tempuh, untuk putaran roda
+  broken: boolean // rusak (event): tidak bisa bekerja
 }
 
 export interface Ctx {
@@ -54,7 +55,7 @@ export function createUnit(kind: UnitKind): Unit {
   const [x, z] = EQUIP.units[kind].home
   return {
     kind, x, z, heading: Math.PI, phase: 'idle', timer: 0, resource: 100,
-    cargo: 0, queue: [], current: null, manual: false, travelled: 0,
+    cargo: 0, queue: [], current: null, manual: false, travelled: 0, broken: false,
   }
 }
 
@@ -101,7 +102,7 @@ const needsService = (u: Unit) =>
 
 /** Satu langkah waktu (detik, sudah dikali kecepatan game). */
 export function stepUnit(u: Unit, dt: number, ctx: Ctx): void {
-  if (u.manual) return
+  if (u.manual || u.broken) return
   const cfg = EQUIP.units[u.kind]
   const stationary = cfg.speed === 0
 

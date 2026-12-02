@@ -6,7 +6,12 @@ import { useGame } from '../store/useGame'
 import { useSim } from '../store/useSim'
 import { skyColor, sunColor, sunPosition } from './dayCycle'
 
+import { atmosphere } from './Weather'
+
 const _c = new THREE.Color()
+const _g = new THREE.Color()
+const GREY = new THREE.Color('#9aa5b1')
+const HAZE = new THREE.Color('#e6d3a8')
 
 export default function Sun() {
   const light = useRef<THREE.DirectionalLight>(null!)
@@ -24,16 +29,26 @@ export default function Sun() {
       : st.hour
     if (running) st.setHour(h)
 
-    const intensity = sunColor(h, _c)
+    // Mendung meredupkan matahari; kemarau membuat langit pucat kekuningan
+    const oc = atmosphere.overcast
+    const sunI = sunColor(h, _c)
+    const intensity = sunI * (1 - 0.65 * oc) * (1 + 0.1 * atmosphere.haze)
     light.current.color.copy(_c)
     light.current.intensity = intensity
     sunPosition(h, 80, light.current.position)
 
     skyColor(h, _c)
+    const lum = (sunI / 3.2) * 0.8 + 0.2 // pada malam abu-abu ikut gelap
+    _g.copy(GREY).multiplyScalar(lum)
+    _c.lerp(_g, oc * 0.65).lerp(HAZE, atmosphere.haze * 0.3 * lum)
     ;(scene.background as THREE.Color).copy(_c)
-    if (scene.fog) (scene.fog as THREE.Fog).color.copy(_c)
+    if (scene.fog) {
+      const fog = scene.fog as THREE.Fog
+      fog.color.copy(_c)
+      fog.far = 260 - 110 * Math.max(oc, atmosphere.haze * 0.5) // lebih pekat saat hujan/kering
+    }
     hemi.current.color.copy(_c)
-    hemi.current.intensity = 0.5 + intensity * 0.25
+    hemi.current.intensity = 0.5 + sunI * 0.25 - 0.1 * oc
   })
 
   return (

@@ -92,3 +92,23 @@ export const EQUIP = {
     pump: { speed: 0, drainMove: 0, drainWork: 0.7, refuelCost: GAME.costs.fuelPerLiter * 8, capacityKg: 0, home: [-26, 29] },
   },
 } as const
+
+export const WORLD = {
+  segmentTicks: 60, // satu hari game = 2 segmen cuaca
+  forecastSegments: 2, // prakiraan 1 hari ke depan
+  // peluang cuaca segmen berikutnya (urutan: cerah, mendung, hujan, kemarau)
+  matrix: {
+    cerah: { cerah: 0.5, mendung: 0.3, hujan: 0.12, kemarau: 0.08 },
+    mendung: { cerah: 0.3, mendung: 0.3, hujan: 0.35, kemarau: 0.05 },
+    hujan: { cerah: 0.25, mendung: 0.4, hujan: 0.35, kemarau: 0 },
+    kemarau: { cerah: 0.2, mendung: 0.1, hujan: 0, kemarau: 0.7 },
+  },
+  minGapTicks: 60,
+  events: {
+    hujanDeras: { chance: 1 / 400, duration: 40, rain: 1.2, evapMul: 0.3 },
+    kekeringan: { chance: 1 / 400, duration: 90, evapMul: 3 },
+    wereng: { chance: 1 / 350, initialPest: 60 },
+    pompaRusak: { chance: 1 / 500, duration: 80, repairCost: 150_000 },
+  },
+  pest: { grow: 0.04, decay: 0.05, spread: 0.1, spreadThreshold: 25, growthPenalty: 0.5 },
+} as const

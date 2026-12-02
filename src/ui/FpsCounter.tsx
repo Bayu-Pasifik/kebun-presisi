@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { useFrame } from '@react-three/fiber'
+import { useFrame, useThree } from '@react-three/fiber'
 import { useGame } from '../store/useGame'
 
 const FPS_ID = 'fps-overlay'
@@ -7,6 +7,9 @@ const FPS_ID = 'fps-overlay'
 /** Di dalam Canvas: mengukur FPS dan menulis ke overlay DOM. */
 export function FpsProbe() {
   const acc = useRef({ t: 0, n: 0 })
+  const three = useThree()
+  // Hanya dev: akses kamera/scene dari konsol untuk uji visual
+  if (import.meta.env.DEV) (window as unknown as { __three: typeof three }).__three = three
   useFrame(({ gl }, dt) => {
     acc.current.t += dt
     acc.current.n++

@@ -7,6 +7,7 @@ import SimLoop from './SimLoop'
 import Equipment from './Equipment'
 import SprayFX from './SprayFX'
 import Canal from './Canal'
+import { Clouds, Rain, WeatherRig } from './Weather'
 
 export default function GameScene() {
   return (
@@ -27,6 +28,9 @@ export default function GameScene() {
       <Canal />
       <Equipment />
       <SprayFX />
+      <WeatherRig />
+      <Clouds />
+      <Rain />
       <SimLoop />
       <OrbitControls
         makeDefault

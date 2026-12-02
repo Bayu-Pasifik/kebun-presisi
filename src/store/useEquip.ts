@@ -104,6 +104,7 @@ const SUBSTEP = 0.1
 /** Dipanggil tiap frame dengan dt yang sudah dikali kecepatan game. */
 export function stepEquipment(dt: number) {
   const { units } = useEquip.getState()
+  units.pump.broken = useSim.getState().events.some((ev) => ev.kind === 'pompa_rusak')
   let left = dt
   while (left > 0) {
     const h = Math.min(SUBSTEP, left)

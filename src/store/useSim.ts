@@ -1,7 +1,10 @@
 import { create } from 'zustand'
 import { GAME } from '../config/game'
 import * as P from '../sim/plot'
-import type { ActionKind, Plot, WeatherKind } from '../sim/types'
+import type { ActionKind, ActiveEvent, Plot, WeatherKind } from '../sim/types'
+import { WORLD } from '../config/game'
+import { createWorld, envFor, spreadPests, stepWorld } from '../sim/world'
+import { useToast } from './useToast'
 
 const COUNT = GAME.grid.size * GAME.grid.size
 
@@ -12,6 +15,10 @@ interface SimState {
   paused: boolean
   cash: number
   weather: WeatherKind
+  weatherLeft: number
+  forecast: WeatherKind[]
+  events: ActiveEvent[]
+  gap: number
   selected: number | null
   step: () => void
   setSpeed: (s: 1 | 2 | 4) => void
@@ -21,6 +28,7 @@ interface SimState {
   /** Panen ke bak combine: petak dikosongkan, hasil kg dikembalikan (uang cair saat bongkar). */
   harvestPlot: (id: number) => number
   addCash: (n: number) => void
+  repairPump: () => boolean
 }
 
 export const actionCost = (kind: ActionKind) =>
@@ -42,14 +50,33 @@ export const useSim = create<SimState>((set, get) => ({
   speed: 1,
   paused: false,
   cash: GAME.start.cash,
-  weather: 'cerah',
+  ...createWorld(),
   selected: null,
 
-  step: () =>
-    set((s) => ({
-      tick: s.tick + 1,
-      plots: s.plots.map((p) => P.stepPlot(p, s.weather)),
-    })),
+  step: () => {
+    const s = get()
+    const env = envFor(s)
+    const stepped = spreadPests(s.plots.map((p) => P.stepPlot(p, env)))
+    const r = stepWorld(
+      { weather: s.weather, weatherLeft: s.weatherLeft, forecast: s.forecast, events: s.events, gap: s.gap },
+      stepped,
+    )
+    for (const l of r.log) useToast.getState().push(l.msg, l.kind)
+    set({ tick: s.tick + 1, plots: r.plots, ...r.world })
+  },
+
+  repairPump: () => {
+    const s = get()
+    if (!s.events.some((e) => e.kind === 'pompa_rusak')) return false
+    const cost = WORLD.events.pompaRusak.repairCost
+    if (s.cash < cost) {
+      useToast.getState().push('Kas tidak cukup untuk memperbaiki pompa', 'warn')
+      return false
+    }
+    set({ cash: s.cash - cost, events: s.events.filter((e) => e.kind !== 'pompa_rusak') })
+    useToast.getState().push('Pompa air diperbaiki', 'good')
+    return true
+  },
 
   setSpeed: (speed) => set({ speed }),
   togglePause: () => set((s) => ({ paused: !s.paused })),

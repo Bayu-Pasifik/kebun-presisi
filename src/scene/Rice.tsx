@@ -13,6 +13,7 @@ const C_YOUNG = new THREE.Color('#7cc242')
 const C_GROWN = new THREE.Color('#3f8f2e')
 const C_RIPE = new THREE.Color('#d9a93a')
 const C_WILT = new THREE.Color('#b9a35a')
+const C_PEST = new THREE.Color('#8a4b1f')
 
 /** Rumpun padi prosedural (placeholder sampai aset Blender): bilah melengkung. */
 function createClumpGeometry(blades = 8, segs = 5): THREE.BufferGeometry {
@@ -130,7 +131,10 @@ export default function Rice() {
       if (t < 0.5) _c.copy(C_YOUNG).lerp(C_GROWN, t / 0.5)
       else _c.copy(C_GROWN).lerp(C_RIPE, (t - 0.5) / 0.5)
       const stress = THREE.MathUtils.clamp(1 - p.health / 60, 0, 1)
-      _c.lerp(C_WILT, stress * 0.8)
+      const dryStress = THREE.MathUtils.clamp((30 - p.moisture) / 30, 0, 1)
+      _c.lerp(C_WILT, Math.max(stress * 0.8, dryStress * 0.6))
+      // bercak cokelat saat terserang hama
+      _c.lerp(C_PEST, THREE.MathUtils.clamp((p.pest - 20) / 80, 0, 1) * 0.7)
       const dry = p.moisture < SIM.stress.moisture ? 0.8 : 1
       for (let n = 0; n < PER_PLOT; n++) {
         const i = id * PER_PLOT + n

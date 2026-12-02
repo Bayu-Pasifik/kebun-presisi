@@ -80,12 +80,12 @@ Ikuti `BLENDER.md` untuk tiap aset. Cek tiap aset sebelum lanjut.
 
 ## Fase 5 — Cuaca dan event (M4)
 
-- [ ] Mesin cuaca: cerah, mendung, hujan, kemarau
-- [ ] Efek visual hujan (partikel), awan, dan perubahan cahaya
-- [ ] Prakiraan cuaca 1 hari di dashboard
-- [ ] Hama: kemunculan, penyebaran ke petak tetangga, efek ke kesehatan
-- [ ] Event acak: hujan deras, kekeringan, wereng, pompa rusak
-- [ ] Notifikasi event di HUD (toast)
+- [x] Mesin cuaca: cerah, mendung, hujan, kemarau
+- [x] Efek visual hujan (partikel), awan, dan perubahan cahaya
+- [x] Prakiraan cuaca 1 hari di dashboard
+- [x] Hama: kemunculan, penyebaran ke petak tetangga, efek ke kesehatan
+- [x] Event acak: hujan deras, kekeringan, wereng, pompa rusak
+- [x] Notifikasi event di HUD (toast)
 
 **Selesai jika:** cuaca dan hama berubah tanpa input pemain dan memengaruhi simulasi.
 

@@ -14,7 +14,7 @@ const WEATHER_LABEL = {
 } as const
 
 export default function Hud() {
-  const { cash, tick, weather, speed, paused, setSpeed, togglePause } = useSim()
+  const { cash, tick, weather, forecast, speed, paused, setSpeed, togglePause } = useSim()
   const hour = useGame((s) => s.hour)
   const days = Math.round(GAME.season.realSeconds / DAY.realSecondsPerDay)
   const day = Math.min(days, Math.floor(tick / DAY.realSecondsPerDay) + 1)
@@ -51,6 +51,10 @@ export default function Hud() {
       <div className="hud__item">
         <span className="hud__label">Cuaca</span>
         <span>{WEATHER_LABEL[weather]}</span>
+      </div>
+      <div className="hud__item">
+        <span className="hud__label">Prakiraan</span>
+        <span>{forecast.map((f) => WEATHER_LABEL[f]).join(' → ')}</span>
       </div>
       <div className="hud__speed" role="group" aria-label="Kecepatan waktu">
         <button onClick={togglePause} aria-pressed={paused} title="Jeda (Spasi)">

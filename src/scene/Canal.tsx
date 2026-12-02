@@ -1,4 +1,5 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
+import type { ShaderMaterial } from 'three'
 import { useFrame } from '@react-three/fiber'
 import { EQUIP, GAME, SIM } from '../config/game'
 import { useEquip } from '../store/useEquip'
@@ -8,11 +9,14 @@ const LENGTH = GAME.grid.size * SIM.plotPitch + 12
 /** Saluran irigasi dengan air mengalir; aliran kencang saat pompa bekerja. */
 export default function Canal() {
   const uniforms = useMemo(() => ({ uTime: { value: 0 }, uFlow: { value: 0.15 } }), [])
+  const mat = useRef<ShaderMaterial>(null!)
   useFrame((_, dt) => {
     const pump = useEquip.getState().units.pump
-    const target = pump.phase === 'working' ? 1.4 : 0.25
-    uniforms.uFlow.value += (target - uniforms.uFlow.value) * Math.min(1, dt * 2)
-    uniforms.uTime.value += dt * uniforms.uFlow.value
+    const target = pump.phase === 'working' && !pump.broken ? 1.4 : 0.25
+    // uniform di-clone oleh R3F: tulis lewat material aktif
+    const u = mat.current.uniforms
+    u.uFlow.value += (target - u.uFlow.value) * Math.min(1, dt * 2)
+    u.uTime.value += dt * u.uFlow.value
   })
   return (
     <group position={[EQUIP.canalX, 0, 4]}>
@@ -23,6 +27,7 @@ export default function Canal() {
       <mesh rotation-x={-Math.PI / 2} position-y={0.08}>
         <planeGeometry args={[1.6, LENGTH - 0.4, 1, 1]} />
         <shaderMaterial
+          ref={mat}
           uniforms={uniforms}
           transparent
           vertexShader={`varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`}

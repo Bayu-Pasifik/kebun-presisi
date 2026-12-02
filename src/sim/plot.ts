@@ -1,6 +1,6 @@
 // Logika simulasi murni: tanpa React/Three, mudah diuji.
-import { GAME, SIM } from '../config/game'
-import type { Plot, Stage, WeatherKind } from './types'
+import { GAME, SIM, WORLD } from '../config/game'
+import type { Env, Plot, Stage } from './types'
 
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v))
 const [PH_MIN, PH_MAX] = GAME.limits.ph
@@ -30,16 +30,20 @@ export function growthFactor(p: Plot): number {
   const [phLo, phHi] = SIM.phOptimal
   const dev = p.ph < phLo ? phLo - p.ph : p.ph > phHi ? p.ph - phHi : 0
   const phF = Math.max(0.3, 1 - dev * 0.3)
-  return clamp(moistureF, 0, 1) * nutrientF * phF * (p.health / 100)
+  const pestF = 1 - (p.pest / 100) * WORLD.pest.growthPenalty
+  return clamp(moistureF, 0, 1) * nutrientF * phF * (p.health / 100) * pestF
 }
 
 /** Satu tick (1 detik) untuk satu petak. */
-export function stepPlot(p: Plot, weather: WeatherKind): Plot {
-  const w = SIM.weather[weather]
+export function stepPlot(p: Plot, env: Env): Plot {
   const n = { ...p }
 
   // Kelembapan: penguapan dan hujan
-  n.moisture = clamp(p.moisture - SIM.evapPerTick * w.evap + w.rain, 0, 100)
+  n.moisture = clamp(p.moisture - SIM.evapPerTick * env.evap + env.rain, 0, 100)
+  // Hama tumbuh di tanaman, mereda di petak tanpa tanaman
+  if (p.pest > 0) {
+    n.pest = clamp(p.pest + (isGrowing(p.stage) ? WORLD.pest.grow : -WORLD.pest.decay), 0, 100)
+  }
   // pH pelan-pelan kembali ke target
   n.ph = clamp(p.ph + Math.sign(SIM.phTarget - p.ph) * SIM.phDriftPerTick, PH_MIN, PH_MAX)
 
