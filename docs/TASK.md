@@ -49,17 +49,17 @@ Ikuti `BLENDER.md` untuk tiap aset. Cek tiap aset sebelum lanjut.
 
 ## Fase 3 — Simulasi petak (M2)
 
-- [ ] Store Zustand: `petak[25]`, `waktu`, `cuaca`, `kas`
-- [ ] Loop simulasi fixed timestep (1 tick/detik) terpisah dari render
-- [ ] Rumus kelembapan (penguapan, hujan, irigasi)
-- [ ] Rumus nutrisi dan pH
-- [ ] Rumus pertumbuhan dan kesehatan tanaman
-- [ ] Tahap tanaman: kosong → diolah → ditanam → vegetatif → generatif → matang → siap panen
-- [ ] Render padi dengan `InstancedMesh`, model berganti sesuai tahap
-- [ ] Shader angin pada padi
-- [ ] Klik petak untuk memilih dan menampilkan highlight
-- [ ] Panel petak (HTML overlay) menampilkan variabel
-- [ ] Kontrol kecepatan waktu (1×/2×/4×) dan jeda
+- [x] Store Zustand: `petak[25]`, `waktu`, `cuaca`, `kas`
+- [x] Loop simulasi fixed timestep (1 tick/detik) terpisah dari render
+- [x] Rumus kelembapan (penguapan, hujan, irigasi)
+- [x] Rumus nutrisi dan pH
+- [x] Rumus pertumbuhan dan kesehatan tanaman
+- [x] Tahap tanaman: kosong → diolah → ditanam → vegetatif → generatif → matang → siap panen
+- [x] Render padi dengan `InstancedMesh`, model berganti sesuai tahap
+- [x] Shader angin pada padi
+- [x] Klik petak untuk memilih dan menampilkan highlight
+- [x] Panel petak (HTML overlay) menampilkan variabel
+- [x] Kontrol kecepatan waktu (1×/2×/4×) dan jeda
 
 **Selesai jika:** satu petak bisa ditanam dan tumbuh sampai siap panen, dan nilainya berubah sesuai kondisi.
 

@@ -1,6 +1,9 @@
 import { OrbitControls, Environment } from '@react-three/drei'
 import Sun from './Sun'
 import Terrain from './Terrain'
+import PlotGrid from './PlotGrid'
+import Rice from './Rice'
+import SimLoop from './SimLoop'
 
 export default function GameScene() {
   return (
@@ -16,11 +19,9 @@ export default function GameScene() {
       </Environment>
       <Sun />
       <Terrain />
-      {/* Penanda placeholder */}
-      <mesh position={[0, 1, 0]} castShadow receiveShadow>
-        <boxGeometry args={[2, 2, 2]} />
-        <meshStandardMaterial color="#2e7d32" />
-      </mesh>
+      <PlotGrid />
+      <Rice />
+      <SimLoop />
       <OrbitControls
         makeDefault
         minDistance={8}

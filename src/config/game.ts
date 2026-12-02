@@ -40,6 +40,36 @@ export const DAY = {
   startHour: 9.5,
 } as const
 
+export const SIM = {
+  plotPitch: 8.5, // jarak antar pusat petak (8 m petak + 0.5 m pematang)
+  riceSpacing: 0.55,
+  initial: { moisture: 45, nutrient: 60, ph: 6.4, health: 100, pest: 0 },
+  evapPerTick: 0.06,
+  nutrientUsePerTick: 0.03,
+  phTarget: 6.5,
+  phDriftPerTick: 0.0005,
+  // progres 0..100 dari tanam sampai siap panen; 80% durasi musim pada kondisi ideal
+  growthPerTick: 100 / (GAME.season.realSeconds * 0.8),
+  stageThresholds: { ditanam: 8, vegetatif: 40, generatif: 70, matang: 100 },
+  riceHeight: { ditanam: 0.25, vegetatif: 0.5, generatif: 0.8, matang: 0.95, siap_panen: 1.0 },
+  moistureOptimal: [40, 90],
+  nutrientMin: 30,
+  phOptimal: [5.5, 7.5],
+  stress: { moisture: 20, nutrient: 15, pest: 50, damage: 0.2, recover: 0.05 },
+  action: {
+    irrigateMoisture: 35,
+    fertilizeNutrient: 30,
+    fertilizePh: -0.1,
+    tillMoisture: 5,
+  },
+  weather: {
+    cerah: { evap: 1, rain: 0 },
+    mendung: { evap: 0.6, rain: 0 },
+    hujan: { evap: 0.3, rain: 0.5 },
+    kemarau: { evap: 2, rain: 0 },
+  },
+} as const
+
 export const QUALITY_PRESETS = {
   low: { shadowMap: 1024, dpr: 1, shadows: true },
   medium: { shadowMap: 2048, dpr: 1.5, shadows: true },

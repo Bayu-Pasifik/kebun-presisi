@@ -5,6 +5,8 @@ import * as THREE from 'three'
 import GameScene from './scene/GameScene'
 import Loader from './ui/Loader'
 import Intro from './ui/Intro'
+import Hud from './ui/Hud'
+import PlotPanel from './ui/PlotPanel'
 import { FpsOverlay, FpsProbe } from './ui/FpsCounter'
 import { QUALITY_PRESETS } from './config/game'
 import { useGame } from './store/useGame'
@@ -41,6 +43,12 @@ export default function App() {
       <FpsOverlay />
       <Loader visible={loading} />
       {!loading && !started && <Intro />}
+      {started && (
+        <>
+          <Hud />
+          <PlotPanel />
+        </>
+      )}
     </>
   )
 }
