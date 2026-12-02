@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { CATEGORY_LABEL, totalSpend, type Category } from '../sim/economy'
 import { DAY, GAME } from '../config/game'
 import { useGame } from '../store/useGame'
 import { useSim } from '../store/useSim'
@@ -14,7 +15,8 @@ const WEATHER_LABEL = {
 } as const
 
 export default function Hud() {
-  const { cash, tick, weather, forecast, speed, paused, setSpeed, togglePause } = useSim()
+  const { cash, tick, weather, forecast, speed, paused, setSpeed, togglePause, price, ledger, season } = useSim()
+  const [open, setOpen] = useState(false)
   const hour = useGame((s) => s.hour)
   const days = Math.round(GAME.season.realSeconds / DAY.realSecondsPerDay)
   const day = Math.min(days, Math.floor(tick / DAY.realSecondsPerDay) + 1)
@@ -38,10 +40,33 @@ export default function Hud() {
 
   return (
     <div className="hud panel">
-      <div className="hud__item">
+      <button className="hud__item hud__cash" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
         <span className="hud__label">Kas</span>
         <span className="mono">{rupiah(cash)}</span>
+      </button>
+      <div className="hud__item">
+        <span className="hud__label">Harga/kg · Musim {season}</span>
+        <span className="mono">{rupiah(price)}</span>
       </div>
+      {open && (
+        <div className="ledger panel">
+          <strong>Ringkasan musim</strong>
+          <dl className="rows mono">
+            <dt>Pendapatan</dt>
+            <dd>{rupiah(ledger.income)}</dd>
+            {(Object.keys(ledger.spend) as Category[])
+              .filter((k) => ledger.spend[k] > 0)
+              .map((k) => (
+                <div key={k} className="rows__line">
+                  <dt>− {CATEGORY_LABEL[k]}</dt>
+                  <dd>{rupiah(ledger.spend[k])}</dd>
+                </div>
+              ))}
+            <dt>Laba</dt>
+            <dd>{rupiah(ledger.income - totalSpend(ledger))}</dd>
+          </dl>
+        </div>
+      )}
       <div className="hud__item">
         <span className="hud__label">Musim</span>
         <span className="mono">

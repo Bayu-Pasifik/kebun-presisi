@@ -24,7 +24,7 @@ export const GAME = {
   price: {
     riceBasePerKg: 6_500,
     fluctuation: 0.15,
-    yieldKgPerPlot: 600,
+    yieldKgPerPlot: 80,
   },
   quality: {
     lowFpsThreshold: 40,
@@ -87,7 +87,7 @@ export const EQUIP = {
   canalX: -25,
   units: {
     tractor: { speed: 4, drainMove: 0.6, drainWork: 0.3, refuelCost: GAME.costs.fuelPerLiter * 20, capacityKg: 0, home: [7, 29] },
-    combine: { speed: 3, drainMove: 0.8, drainWork: 0.4, refuelCost: GAME.costs.fuelPerLiter * 30, capacityKg: 1800, home: [14, 29] },
+    combine: { speed: 3, drainMove: 0.8, drainWork: 0.4, refuelCost: GAME.costs.fuelPerLiter * 30, capacityKg: 240, home: [14, 29] },
     drone: { speed: 8, drainMove: 1.1, drainWork: 1.4, refuelCost: GAME.costs.electricityPerKwh * 5, capacityKg: 0, home: [-7, 29] },
     pump: { speed: 0, drainMove: 0, drainWork: 0.7, refuelCost: GAME.costs.fuelPerLiter * 8, capacityKg: 0, home: [-26, 29] },
   },
@@ -112,3 +112,23 @@ export const WORLD = {
   },
   pest: { grow: 0.04, decay: 0.05, spread: 0.1, spreadThreshold: 25, growthPenalty: 0.5 },
 } as const
+
+export const SCORE = {
+  harvestPts: 4000, // poin untuk panen penuh (semua petak)
+  maxKg: GAME.grid.size * GAME.grid.size * GAME.price.yieldKgPerPlot,
+  waterIdealPerPlot: 4, // pengairan ideal per petak panen
+  fertIdealPerPlot: 3, // pemupukan ideal per petak panen
+  effPts: 1500, // poin efisiensi air/pupuk (masing-masing, maksimum)
+  cashDivisor: 4000, // sisa modal / divisor = poin
+} as const
+
+export const UPGRADES = {
+  droneSpeed: { label: 'Drone lebih cepat', desc: '+25% kecepatan terbang per level', max: 3, cost: 800_000 },
+  droneBattery: { label: 'Baterai drone besar', desc: '-20% konsumsi baterai per level', max: 3, cost: 700_000 },
+  tractorEngine: { label: 'Mesin traktor', desc: '+20% kecepatan, -15% BBM per level', max: 3, cost: 900_000 },
+  combineBin: { label: 'Bak combine besar', desc: '+80 kg kapasitas per level', max: 3, cost: 1_000_000 },
+  pumpFlow: { label: 'Pompa debit besar', desc: '+10 kelembapan per pengairan per level', max: 3, cost: 600_000 },
+} as const
+
+export const SENSOR_PACK = { count: 5, cost: 1_000_000 } as const
+export const HIGHSCORE_KEY = 'sawah-presisi-highscore'

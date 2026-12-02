@@ -84,8 +84,8 @@ export function spray(p: Plot): Plot {
   return { ...p, pest: clamp(p.pest - SIM.action.sprayPest, 0, 100) }
 }
 
-export function irrigate(p: Plot): Plot {
-  return { ...p, moisture: clamp(p.moisture + SIM.action.irrigateMoisture, 0, 100) }
+export function irrigate(p: Plot, bonus = 0): Plot {
+  return { ...p, moisture: clamp(p.moisture + SIM.action.irrigateMoisture + bonus, 0, 100) }
 }
 
 export function fertilize(p: Plot): Plot {

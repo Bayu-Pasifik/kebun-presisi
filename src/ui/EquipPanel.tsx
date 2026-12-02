@@ -1,5 +1,5 @@
 import { EQUIP } from '../config/game'
-import { UNIT_NAME, type Phase, type UnitKind } from '../sim/equipment'
+import { UNIT_NAME, capacityOf, type Phase, type UnitKind } from '../sim/equipment'
 import { useEquip } from '../store/useEquip'
 import { useSim } from '../store/useSim'
 
@@ -29,7 +29,7 @@ export default function EquipPanel() {
         const u = units[k]
         const color = u.resource < 25 ? 'var(--danger)' : u.resource < 50 ? 'var(--warn)' : 'var(--accent)'
         const phase = u.broken ? 'RUSAK' : u.manual ? 'Manual (WASD)' : PHASE_LABEL[u.phase]
-        const cap = EQUIP.units[k].capacityKg
+        const cap = EQUIP.units[k].capacityKg > 0 ? capacityOf(k) : 0
         return (
           <div key={k} className="equip__card">
             <div className="equip__top">

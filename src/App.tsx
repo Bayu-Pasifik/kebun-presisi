@@ -9,6 +9,7 @@ import Hud from './ui/Hud'
 import PlotPanel from './ui/PlotPanel'
 import EquipPanel from './ui/EquipPanel'
 import Toasts from './ui/Toasts'
+import SeasonEnd from './ui/SeasonEnd'
 import { FpsOverlay, FpsProbe } from './ui/FpsCounter'
 import { QUALITY_PRESETS } from './config/game'
 import { useGame } from './store/useGame'
@@ -51,6 +52,7 @@ export default function App() {
           <PlotPanel />
           <EquipPanel />
           <Toasts />
+          <SeasonEnd />
         </>
       )}
     </>

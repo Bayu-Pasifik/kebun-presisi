@@ -91,13 +91,13 @@ Ikuti `BLENDER.md` untuk tiap aset. Cek tiap aset sebelum lanjut.
 
 ## Fase 6 — Ekonomi dan skor (M5)
 
-- [ ] Biaya: benih, pupuk, pestisida, BBM, listrik
-- [ ] Pendapatan dari hasil panen + harga yang berfluktuasi
-- [ ] HUD kas dan ringkasan biaya
-- [ ] Layar akhir musim (hasil, efisiensi, skor)
-- [ ] Toko upgrade (drone, tangki, sensor, traktor)
-- [ ] Skor tertinggi di `localStorage`
-- [ ] Musim berikutnya dengan kas dan upgrade terbawa
+- [x] Biaya: benih, pupuk, pestisida, BBM, listrik
+- [x] Pendapatan dari hasil panen + harga yang berfluktuasi
+- [x] HUD kas dan ringkasan biaya
+- [x] Layar akhir musim (hasil, efisiensi, skor)
+- [x] Toko upgrade (drone, tangki, sensor, traktor)
+- [x] Skor tertinggi di `localStorage`
+- [x] Musim berikutnya dengan kas dan upgrade terbawa
 
 **Selesai jika:** pemain bisa bermain beberapa musim dengan progres yang terasa.
 

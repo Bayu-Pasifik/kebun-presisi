@@ -4,6 +4,7 @@ import { GAME } from '../config/game'
 import { useGame } from '../store/useGame'
 import { useSim } from '../store/useSim'
 import { stepEquipment } from '../store/useEquip'
+import { checkSeasonEnd } from '../store/season'
 
 const MAX_STEPS_PER_FRAME = 10
 
@@ -23,6 +24,7 @@ export default function SimLoop() {
       n++
     }
     if (n === MAX_STEPS_PER_FRAME) acc.current = 0
+    if (n > 0) checkSeasonEnd()
   })
   return null
 }

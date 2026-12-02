@@ -1,5 +1,6 @@
 import { useGame } from '../store/useGame'
 import type { QualityLevel } from '../config/game'
+import { loadHighScore } from '../store/season'
 
 const LABEL: Record<QualityLevel, string> = { low: 'Rendah', medium: 'Sedang', high: 'Tinggi' }
 
@@ -9,6 +10,7 @@ export default function Intro() {
     <div className="intro">
       <h1>Sawah Presisi</h1>
       <p>Kelola lahan padi dengan sensor, drone, dan traktor.</p>
+      {loadHighScore() > 0 && <p className="mono">Skor tertinggi: {loadHighScore()}</p>}
       <div className="intro__quality" role="radiogroup" aria-label="Kualitas grafis">
         {(Object.keys(LABEL) as QualityLevel[]).map((q) => (
           <button

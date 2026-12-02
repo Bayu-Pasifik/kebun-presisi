@@ -1,5 +1,6 @@
 // Logika alat murni (tanpa React/Three): gerak, antrean tugas, BBM/baterai, bongkar muat.
 import { EQUIP, GAME, SIM } from '../config/game'
+import type { UnitMods } from './economy'
 
 export type UnitKind = keyof typeof EQUIP.units
 export type TaskType = keyof typeof EQUIP.taskSeconds
@@ -32,9 +33,19 @@ export interface Ctx {
   perform: (t: Task) => { ok: boolean; kg?: number }
   unload: (kg: number) => void
   /** Bayar isi ulang; false jika kas tidak cukup. */
-  charge: (cost: number) => boolean
+  charge: (cost: number, kind: UnitKind) => boolean
   notify: (msg: string) => void
 }
+
+/** Pengganda hasil upgrade; diisi ulang oleh store saat upgrade dibeli. */
+export const mods: Record<UnitKind, UnitMods> = {
+  tractor: { speed: 1, drain: 1, capAdd: 0 },
+  combine: { speed: 1, drain: 1, capAdd: 0 },
+  drone: { speed: 1, drain: 1, capAdd: 0 },
+  pump: { speed: 1, drain: 1, capAdd: 0 },
+}
+
+export const capacityOf = (k: UnitKind) => EQUIP.units[k].capacityKg + (EQUIP.units[k].capacityKg > 0 ? mods[k].capAdd : 0)
 
 export const UNIT_NAME: Record<UnitKind, string> = {
   tractor: 'Traktor',
@@ -88,9 +99,9 @@ function moveToward(u: Unit, tx: number, tz: number, step: number): boolean {
   return false
 }
 
-const speedOf = (u: Unit) => EQUIP.units[u.kind].speed * (u.resource > 0 ? 1 : 0.3)
+const speedOf = (u: Unit) => EQUIP.units[u.kind].speed * mods[u.kind].speed * (u.resource > 0 ? 1 : 0.3)
 const drain = (u: Unit, rate: number, dt: number) => {
-  u.resource = Math.max(0, u.resource - rate * dt)
+  u.resource = Math.max(0, u.resource - rate * mods[u.kind].drain * dt)
 }
 const distHome = (u: Unit) => {
   const [hx, hz] = EQUIP.units[u.kind].home
@@ -98,7 +109,7 @@ const distHome = (u: Unit) => {
 }
 const needsService = (u: Unit) =>
   u.resource < EQUIP.lowThreshold ||
-  (EQUIP.units[u.kind].capacityKg > 0 && u.cargo >= EQUIP.units[u.kind].capacityKg)
+  (EQUIP.units[u.kind].capacityKg > 0 && u.cargo >= capacityOf(u.kind))
 
 /** Satu langkah waktu (detik, sudah dikali kecepatan game). */
 export function stepUnit(u: Unit, dt: number, ctx: Ctx): void {
@@ -165,7 +176,7 @@ export function stepUnit(u: Unit, dt: number, ctx: Ctx): void {
       u.timer -= dt
       if (u.timer > 0) return
       const cost = Math.round((cfg.refuelCost * (100 - u.resource)) / 100)
-      if (cost > 0 && !ctx.charge(cost)) {
+      if (cost > 0 && !ctx.charge(cost, u.kind)) {
         u.timer = 1 // coba lagi nanti
         ctx.notify(`Kas tidak cukup untuk mengisi ${UNIT_NAME[u.kind]}`)
         return
@@ -186,7 +197,7 @@ export interface DriveInput {
 export function stepManual(u: Unit, dt: number, input: DriveInput, ctx: Ctx, tillable: (id: number) => boolean): void {
   const cfg = EQUIP.units[u.kind]
   const moving = input.fwd !== 0
-  const speed = cfg.speed * (u.resource > 0 ? 1 : 0.3)
+  const speed = cfg.speed * mods[u.kind].speed * (u.resource > 0 ? 1 : 0.3)
   u.heading += input.turn * 1.8 * dt * (moving ? Math.sign(input.fwd) : 1) * (moving ? 1 : 0.4)
   if (moving) {
     const s = input.fwd * speed * dt
