@@ -4,6 +4,9 @@ import Terrain from './Terrain'
 import PlotGrid from './PlotGrid'
 import Rice from './Rice'
 import SimLoop from './SimLoop'
+import Equipment from './Equipment'
+import SprayFX from './SprayFX'
+import Canal from './Canal'
 
 export default function GameScene() {
   return (
@@ -21,6 +24,9 @@ export default function GameScene() {
       <Terrain />
       <PlotGrid />
       <Rice />
+      <Canal />
+      <Equipment />
+      <SprayFX />
       <SimLoop />
       <OrbitControls
         makeDefault

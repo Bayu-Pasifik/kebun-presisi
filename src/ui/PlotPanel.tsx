@@ -1,6 +1,9 @@
+import { EQUIP } from '../config/game'
 import { actionCost, plotName, useSim } from '../store/useSim'
+import { useEquip } from '../store/useEquip'
 import { canHarvest, canPlant, canTill } from '../sim/plot'
-import { STAGE_LABEL, type ActionKind } from '../sim/types'
+import { TASK_FOR, UNIT_NAME, type TaskType } from '../sim/equipment'
+import { STAGE_LABEL } from '../sim/types'
 import { rupiah } from './Hud'
 
 function Bar({ label, value, invert = false }: { label: string; value: number; invert?: boolean }) {
@@ -20,20 +23,31 @@ function Bar({ label, value, invert = false }: { label: string; value: number; i
 }
 
 export default function PlotPanel() {
+  useEquip((s) => s.version) // status antrean ikut segar
   const selected = useSim((s) => s.selected)
   const plot = useSim((s) => (s.selected === null ? null : s.plots[s.selected]))
   const cash = useSim((s) => s.cash)
   const act = useSim((s) => s.act)
   const select = useSim((s) => s.select)
+  const { dispatch, isQueued, sensors, buySensor } = useEquip.getState()
   if (selected === null || !plot) return null
 
-  const actions: { kind: ActionKind; label: string; enabled: boolean }[] = [
-    { kind: 'till', label: 'Olah', enabled: canTill(plot) },
-    { kind: 'plant', label: 'Tanam', enabled: canPlant(plot) },
-    { kind: 'irrigate', label: 'Airi', enabled: true },
-    { kind: 'fertilize', label: 'Pupuk', enabled: true },
-    { kind: 'harvest', label: 'Panen', enabled: canHarvest(plot) },
-  ]
+  const hasSensor = sensors.includes(selected)
+  const task = (type: TaskType, label: string, enabled: boolean) => {
+    const queued = isQueued(type, selected)
+    return (
+      <button
+        key={type}
+        className="btn-primary"
+        disabled={!enabled || queued}
+        onClick={() => dispatch(type, selected)}
+        title={`${UNIT_NAME[TASK_FOR[type]]}`}
+      >
+        {queued ? 'Antre…' : label}
+        <small>{UNIT_NAME[TASK_FOR[type]]}</small>
+      </button>
+    )
+  }
 
   return (
     <aside className="plot-panel panel" aria-label={`Petak ${plotName(selected)}`}>
@@ -49,31 +63,45 @@ export default function PlotPanel() {
           <span className="mono"> · {plot.progress.toFixed(0)}%</span>
         )}
       </p>
-      <Bar label="Kelembapan" value={plot.moisture} />
-      <Bar label="Nutrisi" value={plot.nutrient} />
-      <Bar label="Kesehatan" value={plot.health} />
-      <Bar label="Hama" value={plot.pest} invert />
-      <div className="bar__head">
-        <span>pH</span>
-        <span className="mono">{plot.ph.toFixed(1)}</span>
-      </div>
+
+      {hasSensor ? (
+        <>
+          <Bar label="Kelembapan" value={plot.moisture} />
+          <Bar label="Nutrisi" value={plot.nutrient} />
+          <Bar label="Kesehatan" value={plot.health} />
+          <Bar label="Hama" value={plot.pest} invert />
+          <div className="bar__head">
+            <span>pH</span>
+            <span className="mono">{plot.ph.toFixed(1)}</span>
+          </div>
+        </>
+      ) : (
+        <div className="nosensor">
+          <p>Petak ini belum punya sensor, data tanah tidak terbaca.</p>
+          <button
+            className="btn-primary"
+            disabled={cash < EQUIP.sensorCost}
+            onClick={() => buySensor(selected)}
+          >
+            Pasang sensor <small className="mono">{rupiah(EQUIP.sensorCost)}</small>
+          </button>
+        </div>
+      )}
+
       <div className="actions">
-        {actions.map((a) => {
-          const cost = actionCost(a.kind)
-          const ok = a.enabled && cost <= cash
-          return (
-            <button
-              key={a.kind}
-              className="btn-primary"
-              disabled={!ok}
-              onClick={() => act(a.kind, selected)}
-              title={cost ? rupiah(cost) : 'Gratis'}
-            >
-              {a.label}
-              {cost > 0 && <small className="mono">{rupiah(cost)}</small>}
-            </button>
-          )
-        })}
+        {task('till', 'Olah', canTill(plot))}
+        <button
+          className="btn-primary"
+          disabled={!canPlant(plot) || actionCost('plant') > cash}
+          onClick={() => act('plant', selected)}
+        >
+          Tanam
+          <small className="mono">{rupiah(actionCost('plant'))}</small>
+        </button>
+        {task('irrigate', 'Airi', true)}
+        {task('fertilize', 'Pupuk', true)}
+        {task('spray', 'Semprot', true)}
+        {task('harvest', 'Panen', canHarvest(plot))}
       </div>
     </aside>
   )

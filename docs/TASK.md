@@ -65,16 +65,16 @@ Ikuti `BLENDER.md` untuk tiap aset. Cek tiap aset sebelum lanjut.
 
 ## Fase 4 — Alat dan kontrol (M3)
 
-- [ ] Traktor: kendali manual (WASD) dan rute otomatis antar petak
-- [ ] Aksi olah tanah mengubah tahap petak
-- [ ] Drone: tandai petak → terbang → semprot → kembali mengisi daya
-- [ ] Sistem baterai dan BBM alat
-- [ ] Efek partikel semprotan drone
-- [ ] Pompa air + aliran air di saluran (shader air)
-- [ ] Combine harvester: panen petak matang, kapasitas bak, bongkar ke gubuk
-- [ ] Sensor tanah: beli, pasang, tampilkan data
-- [ ] Antrean tugas alat (bisa beri beberapa perintah berurutan)
-- [ ] Mode kamera ikuti alat
+- [x] Traktor: kendali manual (WASD) dan rute otomatis antar petak
+- [x] Aksi olah tanah mengubah tahap petak
+- [x] Drone: tandai petak → terbang → semprot → kembali mengisi daya
+- [x] Sistem baterai dan BBM alat
+- [x] Efek partikel semprotan drone
+- [x] Pompa air + aliran air di saluran (shader air)
+- [x] Combine harvester: panen petak matang, kapasitas bak, bongkar ke gubuk
+- [x] Sensor tanah: beli, pasang, tampilkan data
+- [x] Antrean tugas alat (bisa beri beberapa perintah berurutan)
+- [x] Mode kamera ikuti alat
 
 **Selesai jika:** satu siklus penuh (olah → tanam → airi → semprot → panen) bisa dijalankan memakai alat.
 

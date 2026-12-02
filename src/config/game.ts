@@ -61,6 +61,7 @@ export const SIM = {
     fertilizeNutrient: 30,
     fertilizePh: -0.1,
     tillMoisture: 5,
+    sprayPest: 50,
   },
   weather: {
     cerah: { evap: 1, rain: 0 },
@@ -74,4 +75,20 @@ export const QUALITY_PRESETS = {
   low: { shadowMap: 1024, dpr: 1, shadows: true },
   medium: { shadowMap: 2048, dpr: 1.5, shadows: true },
   high: { shadowMap: 4096, dpr: 2, shadows: true },
+} as const
+
+export const EQUIP = {
+  lowThreshold: 20, // % BBM/baterai: kembali ke depot
+  serviceSeconds: 4,
+  taskSeconds: { till: 4, fertilize: 5, spray: 5, irrigate: 4, harvest: 5 },
+  sensorCost: 300_000,
+  startSensors: [12, 7, 11, 13, 17],
+  hut: [0, 34],
+  canalX: -25,
+  units: {
+    tractor: { speed: 4, drainMove: 0.6, drainWork: 0.3, refuelCost: GAME.costs.fuelPerLiter * 20, capacityKg: 0, home: [7, 29] },
+    combine: { speed: 3, drainMove: 0.8, drainWork: 0.4, refuelCost: GAME.costs.fuelPerLiter * 30, capacityKg: 1800, home: [14, 29] },
+    drone: { speed: 8, drainMove: 1.1, drainWork: 1.4, refuelCost: GAME.costs.electricityPerKwh * 5, capacityKg: 0, home: [-7, 29] },
+    pump: { speed: 0, drainMove: 0, drainWork: 0.7, refuelCost: GAME.costs.fuelPerLiter * 8, capacityKg: 0, home: [-26, 29] },
+  },
 } as const

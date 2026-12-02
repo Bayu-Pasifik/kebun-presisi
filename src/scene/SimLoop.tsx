@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { GAME } from '../config/game'
 import { useGame } from '../store/useGame'
 import { useSim } from '../store/useSim'
+import { stepEquipment } from '../store/useEquip'
 
 const MAX_STEPS_PER_FRAME = 10
 
@@ -13,6 +14,7 @@ export default function SimLoop() {
     if (!useGame.getState().started) return
     const sim = useSim.getState()
     if (sim.paused) return
+    stepEquipment(Math.min(dt, 0.25) * sim.speed)
     acc.current += Math.min(dt, 0.25) * sim.speed
     let n = 0
     while (acc.current >= GAME.season.tickSeconds && n < MAX_STEPS_PER_FRAME) {

@@ -18,6 +18,9 @@ interface SimState {
   togglePause: () => void
   select: (id: number | null) => void
   act: (kind: ActionKind, id: number) => boolean
+  /** Panen ke bak combine: petak dikosongkan, hasil kg dikembalikan (uang cair saat bongkar). */
+  harvestPlot: (id: number) => number
+  addCash: (n: number) => void
 }
 
 export const actionCost = (kind: ActionKind) =>
@@ -27,7 +30,9 @@ export const actionCost = (kind: ActionKind) =>
       ? GAME.costs.fertilizerPerUse
       : kind === 'irrigate'
         ? GAME.costs.electricityPerKwh * 5
-        : kind === 'till'
+        : kind === 'spray'
+          ? GAME.costs.pesticidePerUse
+          : kind === 'till'
           ? GAME.costs.fuelPerLiter * 2
           : 0
 
@@ -50,6 +55,14 @@ export const useSim = create<SimState>((set, get) => ({
   togglePause: () => set((s) => ({ paused: !s.paused })),
   select: (selected) => set({ selected }),
 
+  harvestPlot: (id) => {
+    const r = P.harvest(get().plots[id])
+    if (!r) return 0
+    set((s) => ({ plots: s.plots.map((p) => (p.id === id ? r.plot : p)) }))
+    return r.kg
+  },
+  addCash: (n) => set((s) => ({ cash: s.cash + n })),
+
   act: (kind, id) => {
     const { plots, cash } = get()
     const plot = plots[id]
@@ -70,6 +83,9 @@ export const useSim = create<SimState>((set, get) => ({
         break
       case 'fertilize':
         next = P.fertilize(plot)
+        break
+      case 'spray':
+        next = P.spray(plot)
         break
       case 'harvest': {
         const r = P.harvest(plot)

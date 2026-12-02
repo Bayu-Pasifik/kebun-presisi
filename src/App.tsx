@@ -7,6 +7,8 @@ import Loader from './ui/Loader'
 import Intro from './ui/Intro'
 import Hud from './ui/Hud'
 import PlotPanel from './ui/PlotPanel'
+import EquipPanel from './ui/EquipPanel'
+import Toasts from './ui/Toasts'
 import { FpsOverlay, FpsProbe } from './ui/FpsCounter'
 import { QUALITY_PRESETS } from './config/game'
 import { useGame } from './store/useGame'
@@ -47,6 +49,8 @@ export default function App() {
         <>
           <Hud />
           <PlotPanel />
+          <EquipPanel />
+          <Toasts />
         </>
       )}
     </>

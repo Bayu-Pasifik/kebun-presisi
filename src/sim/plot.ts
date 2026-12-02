@@ -76,6 +76,10 @@ export function plant(p: Plot): Plot | null {
   return { ...p, stage: 'ditanam', progress: 0, health: 100 }
 }
 
+export function spray(p: Plot): Plot {
+  return { ...p, pest: clamp(p.pest - SIM.action.sprayPest, 0, 100) }
+}
+
 export function irrigate(p: Plot): Plot {
   return { ...p, moisture: clamp(p.moisture + SIM.action.irrigateMoisture, 0, 100) }
 }

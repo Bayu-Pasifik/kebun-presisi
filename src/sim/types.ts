@@ -20,7 +20,7 @@ export interface Plot {
   progress: number // 0-100, sejak ditanam
 }
 
-export type ActionKind = 'till' | 'plant' | 'irrigate' | 'fertilize' | 'harvest'
+export type ActionKind = 'till' | 'plant' | 'irrigate' | 'fertilize' | 'spray' | 'harvest'
 
 export const STAGE_LABEL: Record<Stage, string> = {
   kosong: 'Kosong',
