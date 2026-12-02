@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { GAME, SIM } from '../config/game'
 import { plotCenter, useSim } from '../store/useSim'
 import { useUI } from '../store/useUI'
+import { rippleNormal } from './Water'
 
 const WET = new THREE.Color('#4a3426')
 const DRY = new THREE.Color('#8b6b4a')
@@ -12,7 +13,7 @@ const BUND = SIM.plotPitch - GAME.grid.plotSize
 
 function PlotTile({ id }: { id: number }) {
   const soil = useRef<THREE.MeshStandardMaterial>(null!)
-  const water = useRef<THREE.MeshStandardMaterial>(null!)
+  const water = useRef<THREE.MeshPhysicalMaterial>(null!)
   const last = useRef<unknown>(null)
   const [hover, setHover] = useState(false)
   const selected = useSim((s) => s.selected === id)
@@ -60,13 +61,18 @@ function PlotTile({ id }: { id: number }) {
       </mesh>
       <mesh rotation-x={-Math.PI / 2} position-y={0.16} visible={false}>
         <planeGeometry args={[GAME.grid.plotSize, GAME.grid.plotSize]} />
-        <meshStandardMaterial
+        <meshPhysicalMaterial
           ref={water}
           color="#4fa3b8"
           transparent
           opacity={0}
-          roughness={0.1}
-          metalness={0.2}
+          roughness={0.05}
+          metalness={0.1}
+          clearcoat={1}
+          clearcoatRoughness={0.05}
+          normalMap={rippleNormal}
+          normalScale={new THREE.Vector2(0.35, 0.35)}
+          envMapIntensity={1.6}
           depthWrite={false}
         />
       </mesh>

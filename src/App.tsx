@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber'
 import { useGLTF, useProgress } from '@react-three/drei'
 import * as THREE from 'three'
 import GameScene from './scene/GameScene'
+import Post from './scene/Post'
 import Loader from './ui/Loader'
 import Intro from './ui/Intro'
 import Hud from './ui/Hud'
@@ -42,11 +43,16 @@ export default function App() {
         shadows={preset.shadows ? { type: THREE.PCFShadowMap } : false}
         dpr={preset.dpr}
         camera={{ position: [40, 30, 40], fov: 45, near: 0.1, far: 800 }}
-        gl={{ antialias: true, toneMapping: THREE.ACESFilmicToneMapping }}
+        // Dengan composer, tone mapping dilakukan efek ToneMapping dan MSAA lewat composer
+        gl={{
+          antialias: preset.post === 'none',
+          toneMapping: preset.post === 'none' ? THREE.ACESFilmicToneMapping : THREE.NoToneMapping,
+        }}
       >
         <Suspense fallback={null}>
           <GameScene />
         </Suspense>
+        <Post />
         <FpsProbe />
       </Canvas>
       <FpsOverlay />

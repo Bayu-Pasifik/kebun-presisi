@@ -22,3 +22,5 @@ export const useGame = create<GameState>((set) => ({
   setHour: (hour) => set({ hour }),
   toggleDebug: () => set((s) => ({ debug: !s.debug })),
 }))
+
+if (import.meta.env.DEV) (window as unknown as { __game: typeof useGame }).__game = useGame

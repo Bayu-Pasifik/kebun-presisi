@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import * as THREE from 'three'
 import { useUnit } from './useUnit'
+import Headlight from './Headlight'
 
 // Placeholder prosedural. Diganti combine.glb (lihat docs/BLENDER.md 6.7).
 export default function Combine() {
@@ -35,6 +36,8 @@ export default function Combine() {
         <cylinderGeometry args={[0.55, 0.55, 2.8, 8]} />
         <meshStandardMaterial color="#f28c28" roughness={0.6} />
       </mesh>
+      <Headlight position={[-0.8, 2.2, 1.7]} casts power={90} />
+      <Headlight position={[0.8, 2.2, 1.7]} />
       {[-1.3, 1.3].map((x) => (
         <mesh key={x} position={[x, 0.4, -0.2]} castShadow>
           <boxGeometry args={[0.7, 0.8, 3.6]} />

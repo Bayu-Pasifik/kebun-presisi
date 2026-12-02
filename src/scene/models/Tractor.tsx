@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import * as THREE from 'three'
 import { useUnit } from './useUnit'
+import Headlight from './Headlight'
 
 // Placeholder prosedural. Diganti tractor.glb dari Blender (lihat docs/BLENDER.md 6.3).
 // +Z = depan kendaraan.
@@ -43,6 +44,8 @@ export default function Tractor() {
         <cylinderGeometry args={[0.07, 0.07, 1.0, 8]} />
         <meshStandardMaterial color="#444" metalness={0.8} />
       </mesh>
+      <Headlight position={[-0.5, 1.25, 1.85]} casts />
+      <Headlight position={[0.5, 1.25, 1.85]} />
       {wheel(-1.0, 0.9, -0.9, 0.9, 0.5, 0)}
       {wheel(1.0, 0.9, -0.9, 0.9, 0.5, 1)}
       {wheel(-0.9, 0.55, 1.4, 0.55, 0.35, 2)}

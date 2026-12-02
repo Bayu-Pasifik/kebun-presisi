@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import * as THREE from 'three'
 import { useUnit } from './useUnit'
+import Headlight from './Headlight'
 
 // Placeholder prosedural. Diganti drone_sprayer.glb (lihat docs/BLENDER.md 6.4).
 const ARMS: [number, number][] = [
@@ -34,6 +35,7 @@ export default function Drone() {
         <sphereGeometry args={[0.05, 8, 8]} />
         <meshStandardMaterial color="#6cff9a" emissive="#6cff9a" emissiveIntensity={2} />
       </mesh>
+      <Headlight position={[0, -0.15, 0.3]} color="#d9f2ff" casts power={25} />
       {ARMS.map(([x, z], i) => (
         <group key={i}>
           <mesh castShadow position={[x / 2, 0.28, z / 2]} rotation-y={Math.atan2(x, z)}>

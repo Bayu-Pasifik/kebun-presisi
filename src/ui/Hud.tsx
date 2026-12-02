@@ -18,7 +18,7 @@ const WEATHER_LABEL = {
 export default function Hud() {
   const { cash, tick, weather, forecast, speed, paused, setSpeed, togglePause, price, ledger, season } = useSim()
   const [open, setOpen] = useState(false)
-  const { dashboard, toggleDashboard, toggleHelp } = useUI()
+  const { dashboard, toggleDashboard, toggleHelp, muted, toggleMute } = useUI()
   const hour = useGame((s) => s.hour)
   const days = Math.round(GAME.season.realSeconds / DAY.realSecondsPerDay)
   const day = Math.min(days, Math.floor(tick / DAY.realSecondsPerDay) + 1)
@@ -72,6 +72,9 @@ export default function Hud() {
       <div className="hud__speed" role="group" aria-label="Menu">
         <button className={dashboard ? 'active' : ''} onClick={toggleDashboard} title="Dashboard (B)">
           Grafik
+        </button>
+        <button className={muted ? '' : 'active'} onClick={toggleMute} title="Suara (M)" aria-pressed={!muted}>
+          {muted ? 'Bisu' : 'Suara'}
         </button>
         <button onClick={toggleHelp} title="Pintasan keyboard (?)" aria-label="Bantuan">
           ?

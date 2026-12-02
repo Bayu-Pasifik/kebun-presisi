@@ -2,13 +2,15 @@ import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { useSim } from '../store/useSim'
+import { useGame } from '../store/useGame'
+import { QUALITY_PRESETS } from '../config/game'
 
 /** Tingkat mendung 0..1 per cuaca (dipakai juga oleh Sun). */
 export const OVERCAST = { cerah: 0, mendung: 0.6, hujan: 0.9, kemarau: 0 } as const
 const COVER = { cerah: 0.35, mendung: 0.9, hujan: 1, kemarau: 0.1 } as const
 
 /** Nilai mulus yang diinterpolasi ke target cuaca; dibaca scene lain tiap frame. */
-export const atmosphere = { overcast: 0, cover: 0.35, rain: 0, haze: 0 }
+export const atmosphere = { overcast: 0, cover: 0.35, rain: 0, haze: 0, night: 0 }
 
 /** Perbarui `atmosphere` mendekati target cuaca/event saat ini. Dipanggil dari WeatherRig. */
 export function WeatherRig() {
@@ -121,7 +123,7 @@ export function Rain() {
     // R3F meng-clone prop uniforms, jadi tulis lewat material yang aktif
     const u = rainMat.current.uniforms
     u.uTime.value += dt
-    u.uDensity.value = atmosphere.rain
+    u.uDensity.value = atmosphere.rain * QUALITY_PRESETS[useGame.getState().quality].rainScale
     u.uAlpha.value = Math.min(1, atmosphere.rain * 1.6)
     obj.current.visible = atmosphere.rain > 0.01
   })

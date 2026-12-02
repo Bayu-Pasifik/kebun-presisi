@@ -114,11 +114,11 @@ Ikuti `BLENDER.md` untuk tiap aset. Cek tiap aset sebelum lanjut.
 
 ## Fase 8 — Polesan visual (M6)
 
-- [ ] Post-processing sesuai `STYLE.md` (3 level kualitas)
-- [ ] Air dengan refleksi dan riak
-- [ ] Burung, capung, dan detail kecil agar scene padat
-- [ ] Siklus hari dengan lampu alat menyala saat malam
-- [ ] Suara latar dan efek (opsional, ada tombol mute)
+- [x] Post-processing sesuai `STYLE.md` (3 level kualitas)
+- [x] Air dengan refleksi dan riak
+- [x] Burung, capung, dan detail kecil agar scene padat
+- [x] Siklus hari dengan lampu alat menyala saat malam
+- [x] Suara latar dan efek (opsional, ada tombol mute)
 
 ## Fase 9 — Optimasi
 

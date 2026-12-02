@@ -11,14 +11,19 @@ export function FpsProbe() {
   // Hanya dev: akses kamera/scene dari konsol untuk uji visual
   if (import.meta.env.DEV) (window as unknown as { __three: typeof three }).__three = three
   useFrame(({ gl }, dt) => {
+    // Composer merender banyak pass per frame: kumpulkan manual, reset tiap frame
+    gl.info.autoReset = false
     acc.current.t += dt
     acc.current.n++
+    const { render } = gl.info
+    const calls = render.calls
+    const tris = render.triangles
+    gl.info.reset()
     if (acc.current.t < 0.5) return
     const el = document.getElementById(FPS_ID)
     if (el) {
       const fps = Math.round(acc.current.n / acc.current.t)
-      const { render } = gl.info
-      el.textContent = `${fps} FPS · ${render.calls} calls · ${Math.round(render.triangles / 1000)}k tri`
+      el.textContent = `${fps} FPS · ${calls} calls · ${Math.round(tris / 1000)}k tri`
     }
     acc.current = { t: 0, n: 0 }
   })

@@ -19,6 +19,7 @@ export const SHORTCUTS: [string, string][] = [
   ['H', 'Panen (combine)'],
   ['T', 'Traktor manual (WASD)'],
   ['B', 'Dashboard'],
+  ['M', 'Suara aktif / bisu'],
   ['?', 'Bantuan pintasan'],
 ]
 
@@ -42,6 +43,7 @@ export default function Hotkeys() {
         sim.select(null)
         useUI.getState().help && useUI.getState().toggleHelp()
       } else if (k === 'b') useUI.getState().toggleDashboard()
+      else if (k === 'm') useUI.getState().toggleMute()
       else if (k === '?' || (k === '/' && e.shiftKey)) useUI.getState().toggleHelp()
       else if (sim.selected !== null && !useEquip.getState().units.tractor.manual) {
         const id = sim.selected

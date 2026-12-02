@@ -72,9 +72,9 @@ export const SIM = {
 } as const
 
 export const QUALITY_PRESETS = {
-  low: { shadowMap: 1024, dpr: 1, shadows: true },
-  medium: { shadowMap: 2048, dpr: 1.5, shadows: true },
-  high: { shadowMap: 4096, dpr: 2, shadows: true },
+  low: { shadowMap: 1024, dpr: 1, shadows: true, post: 'none', msaa: 2, birds: 8, flowers: 150, trees: 14, dragonflies: 0, rainScale: 0.5 },
+  medium: { shadowMap: 2048, dpr: 1.5, shadows: true, post: 'medium', msaa: 4, birds: 18, flowers: 400, trees: 28, dragonflies: 10, rainScale: 0.8 },
+  high: { shadowMap: 4096, dpr: 2, shadows: true, post: 'high', msaa: 4, birds: 30, flowers: 800, trees: 44, dragonflies: 24, rainScale: 1 },
 } as const
 
 export const EQUIP = {

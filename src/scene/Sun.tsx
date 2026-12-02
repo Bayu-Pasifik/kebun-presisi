@@ -32,6 +32,7 @@ export default function Sun() {
     // Mendung meredupkan matahari; kemarau membuat langit pucat kekuningan
     const oc = atmosphere.overcast
     const sunI = sunColor(h, _c)
+    atmosphere.night = THREE.MathUtils.clamp(1 - (sunI - 0.4) / 1.1, 0, 1) // 0 siang, 1 malam
     const intensity = sunI * (1 - 0.65 * oc) * (1 + 0.1 * atmosphere.haze)
     light.current.color.copy(_c)
     light.current.intensity = intensity

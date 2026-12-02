@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { setMuted } from '../audio/audio'
 
 const TUTORIAL_KEY = 'sawah-presisi-tutorial-done'
 
@@ -14,6 +15,8 @@ interface UIState {
   hover: number | null
   dashboard: boolean
   help: boolean
+  muted: boolean
+  toggleMute: () => void
   tutorialStep: number | null // null = tidak tampil
   setHover: (id: number | null) => void
   toggleDashboard: () => void
@@ -29,6 +32,12 @@ export const useUI = create<UIState>((set) => ({
   hover: null,
   dashboard: false,
   help: false,
+  muted: false,
+  toggleMute: () =>
+    set((s) => {
+      setMuted(!s.muted)
+      return { muted: !s.muted }
+    }),
   tutorialStep: null,
   setHover: (hover) => set({ hover }),
   toggleDashboard: () => set((s) => ({ dashboard: !s.dashboard })),

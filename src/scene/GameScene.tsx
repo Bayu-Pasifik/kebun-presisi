@@ -8,6 +8,11 @@ import Equipment from './Equipment'
 import SprayFX from './SprayFX'
 import Canal from './Canal'
 import { Clouds, Rain, WeatherRig } from './Weather'
+import Surroundings from './Surroundings'
+import { Birds, Dragonflies } from './Wildlife'
+import { WaterRig } from './Water'
+import { HutLantern, Stars } from './NightFX'
+import AudioRig from './AudioRig'
 
 export default function GameScene() {
   return (
@@ -29,6 +34,13 @@ export default function GameScene() {
       <Equipment />
       <SprayFX />
       <WeatherRig />
+      <WaterRig />
+      <Surroundings />
+      <Birds />
+      <Dragonflies />
+      <Stars />
+      <HutLantern />
+      <AudioRig />
       <Clouds />
       <Rain />
       <SimLoop />
